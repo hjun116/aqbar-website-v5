@@ -3121,6 +3121,10 @@ body:has(#header.is-hidden) .problem-sticky { --hh: 0px; }
 .contact-form .frm-check { color: rgba(255, 255, 255, 0.86); font-weight: 500; }
 .contact-form .frm-box { border-color: rgba(255, 255, 255, 0.35); background: transparent; }
 .contact-form .frm-agree-txt { color: rgba(255, 255, 255, 0.4); }
+/* 개인정보 안내 (동의 체크박스 대신) */
+.contact-form .frm-notice { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.45); }
+.contact-form .frm-notice a { color: rgba(255, 255, 255, 0.75); text-decoration: underline; text-underline-offset: 2px; }
+.contact-form .frm-notice a:hover { color: #fff; }
 .contact-form .contact-submit { width: auto; min-width: 200px; margin-top: 28px; margin-left: auto; display: flex; }
 .contact-form .contact-msg { text-align: right; }
 @media (max-width: 1024px) { .contact-form .contact-submit { width: 100%; } }

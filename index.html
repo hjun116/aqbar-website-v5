@@ -874,11 +874,8 @@
             </div>
             <label class="frm-field"><span class="frm-label">문의 내용</span><textarea class="frm-input frm-textarea" name="message" rows="3" placeholder="문의 내용을 입력하세요"></textarea></label>
 
-            <!-- TODO : 개인정보 수집·이용 문구(보관 기간 등) 법무 확인 필요 -->
-            <div class="frm-agree">
-              <label class="frm-check"><input type="checkbox" name="agree" required><span class="frm-box"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check"></use></svg></span><span>개인정보 수집·이용에 동의합니다. <em>(필수)</em></span></label>
-              <p class="frm-agree-txt">수집 항목 : 이름, 회사명, 이메일, 연락처 · 목적 : 도입 상담 및 안내 · 보관 기간 : 상담 종료 후 1년</p>
-            </div>
+            <!-- 개인정보 안내 : 동의 체크 없이 안내만 (처리방침 제2조 — 개인정보 보호법 제15조 제1항 제4호) -->
+            <p class="frm-notice">입력하신 정보는 문의 회신·상담에만 이용하며, 처리 완료 후 1년 이내 파기합니다. <a href="privacy/">개인정보 처리방침</a></p>
 
             <button type="submit" class="btn btn-lg btn-primary contact-submit" data-submit-label>무료 체험 신청하기</button>
             <p class="contact-msg" data-form-msg role="status" aria-live="polite"></p>

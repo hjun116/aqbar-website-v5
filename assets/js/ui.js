@@ -807,7 +807,6 @@ function initContactForm() {
   if (!form) return;
   var submit = form.querySelector('[data-submit-label]');
   var msg = form.querySelector('[data-form-msg]');
-  var agree = form.querySelector('[name="agree"]');
 
   // 선택한 관심 항목에 따라 버튼 문구 변경
   function updateLabel() {
@@ -839,11 +838,9 @@ function initContactForm() {
       input.classList.toggle('is-error', bad);
       if (bad && !firstBad) firstBad = input;
     });
-    agree.closest('.frm-agree').classList.toggle('is-error', !agree.checked);
-    if (firstBad || !agree.checked) {
-      msg.classList.remove('is-ok');
-      msg.textContent = firstBad ? '필수 항목을 확인해주세요.' : '개인정보 수집·이용에 동의해주세요.';
-      (firstBad || agree).focus();
+    if (firstBad) {
+      showMsg('필수 항목을 확인해주세요.');
+      firstBad.focus();
       return;
     }
 
@@ -867,7 +864,6 @@ function initContactForm() {
       email: val('email'),
       tel: val('tel'),
       message: val('message'),
-      agree: true,
       source: window.innerWidth < 760 ? 'mobile' : 'desktop'
     };
 
@@ -891,7 +887,6 @@ function initContactForm() {
         }
         // 같은 내용이 두 번 접수되지 않도록 입력칸 비우기 (관심 항목 선택은 유지)
         form.querySelectorAll('.frm-input').forEach(function (input) { input.value = ''; });
-        agree.checked = false;
       })
       .catch(function (err) {
         console.error('[AQbar] 문의 전송 실패:', err);
@@ -906,9 +901,6 @@ function initContactForm() {
 
   form.addEventListener('input', function (e) {
     if (e.target.classList.contains('is-error') && e.target.value.trim()) e.target.classList.remove('is-error');
-  });
-  agree.addEventListener('change', function () {
-    if (agree.checked) agree.closest('.frm-agree').classList.remove('is-error');
   });
 }
 
