@@ -1,11 +1,11 @@
 # AQbar 공식 웹사이트 (v5)
 
-2026년 12월 개편 버전입니다. **아직 운영 사이트가 아닙니다.**
-지금 https://aqbar.ai 는 `hjun116/aqbar-website-v4` 레포가 서비스하고 있습니다.
+2026년 12월 개편 버전입니다. **2026-12-04 부터 https://aqbar.ai 운영 사이트입니다.**
+(이전 v4 는 `hjun116/aqbar-website-v4` 레포에 보관 — 문제가 생기면 아래 "도메인 전환 절차"를 반대로 해서 되돌림)
 
 - 시안 원본: 디자인 시안 전달본 `aqbar_landing_1127` (2026-12-04)
-- 배포 방식(전환 후): GitHub Pages (`main` 브랜치 기준 자동 배포)
-- **`CNAME` 파일은 일부러 넣지 않았습니다.** 도메인 전환하는 날에만 추가합니다 (아래 "도메인 전환 절차")
+- 배포 방식: GitHub Pages (`main` 브랜치 기준 자동 배포)
+- `CNAME` 파일(내용 `aqbar.ai`)은 도메인 연결용입니다. **지우지 마세요** (지우면 aqbar.ai 연결이 풀립니다)
 
 ---
 
@@ -86,7 +86,7 @@ python3 -m http.server 8000
 
 ---
 
-## 도메인 전환 절차 (v4 → v5)
+## 도메인 전환 절차 (v4 → v5) — 2026-12-04 완료
 
 1. 이 레포를 **공개(public)** 로 바꿉니다 (무료 요금제는 공개 레포만 GitHub Pages 가능)
    - Settings → 맨 아래 Danger Zone → Change visibility
