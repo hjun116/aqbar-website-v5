@@ -1,27 +1,916 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- s: head -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="assets/css/reset.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <title>퍼블리싱 목록 : AQbar 랜딩</title>
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/images/common/favicon.ico">
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/reset.css?v=20261202a">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261202a">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261202a">
+  <link rel="stylesheet" href="assets/css/common.css?v=20261202a">
+  <!-- e: head -->
+
+  <!-- 페이지 개별 -->
+  <title>AQbar : AI 협업 기반 직무역량 평가 솔루션</title>
+  <meta name="description" content="AQbar는 지원자가 AI와 함께 실무 과제를 수행하는 과정을 분석해, 문제해결 역량을 7개 지표로 점수화하는 채용 평가 솔루션입니다.">
+  <meta property="og:title" content="AQbar : AI 협업 기반 직무역량 평가 솔루션">
+  <meta property="og:description" content="AI가 답을 다 써준다면, 결과물만으로 진짜 역량을 알 수 있을까요? 일하는 과정을 평가하는 AQbar.">
+  <meta property="og:image" content="">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261204d">
 </head>
 <body>
   <div id="wrap">
+    <!-- s: header -->
+    <header id="header">
+      <div class="header-inner">
+        <a href="./" class="logo">
+          <img src="assets/images/common/logo_aqbar.svg" alt="AQbar" class="logo-img">
+        </a>
+
+        <nav class="gnb" aria-label="주 메뉴">
+          <ul class="gnb-list">
+            <li><a href="#process" class="gnb-link">평가 과정</a></li>
+            <li><a href="#report" class="gnb-link">AQbar 리포트</a></li>
+            <li><a href="#benefit" class="gnb-link">도입</a></li>
+            <li><a href="#standard" class="gnb-link">One Standard</a></li>
+            <li><a href="#faq" class="gnb-link">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-util">
+          <a href="#contact" class="btn btn-sm btn-primary">문의하기</a>
+          <button type="button" class="btn-menu" data-menu-toggle aria-expanded="false" aria-label="메뉴 열기"><span></span></button>
+        </div>
+      </div>
+    </header>
+    <!-- e: header -->
+
     <main id="container">
-      <div class="inner">
-        <h1>AQbar 랜딩 퍼블리싱 목록</h1>
-        <table>
-          <thead>
-            <tr><th>구분</th><th>페이지</th><th>경로</th><th>비고</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>메인</td><td><a href="html/main.html">메인 (서비스 소개)</a></td><td>/html/main.html</td><td>2026-11-17 초안</td></tr>
-          </tbody>
-        </table>
-      </div><!-- //.inner -->
+
+      <!-- ============ VISUAL ============ -->
+      <!-- data-typing : 화면에 고정된 채 스크롤하는 만큼 큰 회색 제목이 한 글자씩 색칠됨 (ui.js) -->
+      <!-- 색칠 도중부터 --intro 0 → 1 : 제목이 작아지며 위로, 설명 등장 → 평가 방식 변화(카드) 섹션이 아래에서 올라와 그 아래 자리 잡음 -->
+      <section class="sec-visual" data-typing>
+        <div class="visual-sticky">
+          <div class="visual-content">
+            <p class="visual-label">AI 협업 기반 직무역량 평가 솔루션</p>
+            <div class="visual-tit-box">
+              <div class="visual-tit-wrap">
+                <!-- AI가 답변을 쓰는 중임을 보여주는 말풍선 스티커 -->
+                <span class="visual-sticker" aria-hidden="true"><b>AI</b><i></i><i></i><i></i></span>
+                <h1 class="visual-tit" data-type>AI가 답을 써주는 시대,<br><em>진짜 역량</em>은 과정에 있습니다</h1>
+              </div>
+            </div><!-- //.visual-tit-box -->
+            <p class="visual-desc">지원자가 AI와 함께 실무 과제를 수행하는 과정을 분석해,<br class="br-mo"> 문제해결 역량을 7개 지표로 점수화합니다.</p>
+          </div><!-- //.visual-content -->
+        </div><!-- //.visual-sticky -->
+      </section><!-- //.sec-visual -->
+
+      <!-- ============ SHIFT : 평가 방식의 변화 (기존 서류 카드 → 작업 창 카드 → 하나의 평가 환경) ============ -->
+      <!-- 히어로와 겹쳐 올라와 히어로 축소가 끝날 때 화면에 고정됨 (히어로 음수 margin) : data-hero-anchor(카드 영역)가 작아진 히어로 설명 바로 아래 오도록 맞춤 -->
+      <!-- data-scrolly-offset="80" : 히어로와 함께 고정된 앞 80vh(카드 등장 · 문구 교체)는 단계 계산에서 제외 -->
+      <!-- data-active 0 : 기존 서류 카드 (히어로와 함께 고정된 동안 등장 → 제목 교체 때 'AI 작성' 표시) -->
+      <!--             1 : 서류 카드가 사라지고 작업 창 카드 3개 + 복사 → 붙여넣기 / 2 : 하나의 AQbar 화면으로 통합 -->
+      <!-- data-enter : 화면에 들어오는 정도 --enter 0~1 (ui.js) → 제목 글자 진행도 -->
+      <section class="sec-shift" data-scrolly="progress" data-steps="3" data-scrolly-offset="80" data-enter aria-label="평가 방식의 변화">
+        <div class="shift-sticky">
+          <div class="shift-copy">
+            <h2 class="shift-tit" data-chars>이제, 평가 방식도 바뀌어야 합니다.</h2>
+            <div class="shift-caps">
+              <p class="shift-cap" data-idx="0">완벽해 보이는 결과물, 그 뒤의 <em class="shift-key">과정</em>은 보이지 않습니다.</p>
+              <p class="shift-cap" data-idx="1">그 뒤엔 AI 답을 복사해 붙여넣은 과정이 숨어 있습니다.</p>
+              <p class="shift-cap" data-idx="2">AQbar는 AI 대화부터 과제 수행까지, <br class="br-mo">지원자의 사고와 판단 과정을 분석합니다.</p>
+            </div>
+          </div>
+
+          <div class="shift-stage" data-hero-anchor>
+            <div class="mock-view shift-view" data-mock-view aria-hidden="true">
+              <div class="mock-canvas">
+                <!-- 통합 후 AQbar 테스트 화면 틀 -->
+                <div class="shift-shell">
+                  <div class="ts-bar">
+                    <p class="ts-meta"><span>지원번호 <b>AQBAR-TEST-111</b></span><span>지원 회사 <b>에이큐바</b></span><span>지원 직무 <b>브랜드 마케팅 기획</b></span></p>
+                    <div class="ts-actions"><span class="ts-btn">인터페이스 설명 다시 보기</span><span class="ts-btn">54:56</span><span class="ts-btn is-primary">제출하기</span></div>
+                  </div>
+                </div>
+
+                <!-- 기존 서류 카드 3개 : 처음(0)에만 보임 -->
+                <div class="shift-doc is-portfolio">
+                  <div class="doc-head"><b>포트폴리오</b><span>PDF · 24p</span></div>
+                  <div class="doc-cover"><em class="doc-kpi">업무 처리 시간 20% 단축</em><span>CASE STUDY · 실무 과제</span><b>업무 프로세스 개선</b><span class="doc-line"></span></div>
+                  <div class="doc-grid">
+                    <i class="t-bars"><s></s><s></s><s></s><s></s></i>
+                    <i class="t-funnel"><s></s><s></s><s></s></i>
+                    <i class="t-trend"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M3 28 17 20 29 24 43 11 57 6"/></svg></i>
+                  </div>
+                  <p class="doc-cap"><b>Case 01 · 반복 업무 분석 및 개선</b><span>현황 분석 → 개선안 수립 → 적용 및 결과 확인 / 2024.03 – 2024.08</span></p>
+                  <span class="doc-badge"><b>AI</b><em>감지</em></span>
+                </div>
+                <div class="shift-doc is-resume">
+                  <div class="doc-head"><b>이력서</b><span>경력 4년</span></div>
+                  <div class="doc-profile"><i class="doc-face"></i><span class="doc-id"><b>김서연</b><em>경영지원</em><small>seoyeon.kim@example.com · 010-1234-5678</small></span></div>
+                  <p class="doc-sec">경력</p>
+                  <div class="doc-job"><b>경영지원팀</b><span>2022 – 현재</span></div>
+                  <span class="doc-line"></span>
+                  <span class="doc-line is-short"></span>
+                  <span class="doc-badge"><b>AI</b><em>감지</em></span>
+                </div>
+                <div class="shift-doc is-cover">
+                  <div class="doc-head"><b>자기소개서</b><span>1,500자</span></div>
+                  <p class="doc-txt">저는 꼼꼼한 업무 처리와 원활한 소통을 바탕으로 맡은 역할을 책임감 있게 수행해 왔습니다.</p>
+                  <span class="doc-line"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-line is-short"></span>
+                  <span class="doc-badge"><b>AI</b><em>감지</em></span>
+                </div>
+
+                <!-- 과제 자료 -->
+                <div class="shift-win is-task">
+                  <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">과제 자료.pdf</span><span class="win-name-merged">태스크 안내</span></div>
+                  <div class="win-body">
+                    <p class="doc-tit">[과제] 4분기 브랜드 마케팅 실행안 수립</p>
+                    <p class="doc-quote">“PB 사업팀 리드”</p>
+                    <p class="doc-txt">올해 에이큐바 스탠다드 연간 거래액 목표는 이미 경영진과 대외에 공표된 상태이며, 1~3분기 실적과 목표치 사이에 여전히 격차가 남아 있습니다.</p>
+                    <p class="doc-quote">“입점 브랜드 파트너십 리드”</p>
+                    <p class="doc-txt">최근 1~3분기 동안 입점 상위 30개 브랜드의 거래액이 역성장했고, 일부 브랜드는 자사몰이나 타 플랫폼으로 판매 비중을 옮기고 있습니다.</p>
+                    <p class="doc-sub">[표 1] 채널별 연간 거래액 목표와 진척 (가상 수치)</p>
+                    <table class="doc-tbl">
+                      <tr><th>채널</th><th>연간 목표</th><th>1~3분기</th><th>전년 대비</th></tr>
+                      <tr><td>온라인 앱</td><td>4,200</td><td>2,900</td><td>+21%</td></tr>
+                      <tr><td>오프라인 매장</td><td>3,000</td><td>1,950</td><td>+86%</td></tr>
+                      <tr><td>글로벌 스토어</td><td>800</td><td>430</td><td>+240%</td></tr>
+                      <tr><td>합계</td><td>8,000</td><td>5,280</td><td>-</td></tr>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- AI 채팅 -->
+                <div class="shift-win is-chat">
+                  <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">AI 대화</span><span class="win-name-merged">AI 대화</span></div>
+                  <div class="win-body">
+                    <p class="chat-user">4분기 브랜드 마케팅 실행안 초안 써줘.</p>
+                    <div class="chat-ai">
+                      <span class="chat-av" aria-hidden="true">AI</span>
+                      <p>좋아요. 상반기 성과를 바탕으로 실행안을 정리해 볼게요.</p>
+                      <p><span class="chat-select">온라인 앱 채널은 이미 목표의 69%를 달성해, 남은 예산은 오프라인 매장 연계 캠페인에 집중하는 것이 효율적입니다.</span></p>
+                      <p>입점 상위 브랜드와의 공동 기획전은 4분기 거래액 회복에 도움이 될 수 있습니다.</p>
+                    </div>
+                    <p class="chat-input">메시지를 입력하세요</p>
+                  </div>
+                </div>
+
+                <!-- 결과물 작성 -->
+                <div class="shift-win is-doc">
+                  <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">결과물 작성</span><span class="win-name-merged">결과물 작성</span></div>
+                  <div class="win-body">
+                    <p class="doc-toolbar"><i>H1</i><i>H2</i><i>B</i><i>I</i><i>•</i><i>1.</i></p>
+                    <p class="doc-tit">4분기 브랜드 마케팅 실행안</p>
+                    <p class="doc-h">1. 채널별 성과 진단</p>
+                    <p class="doc-paste">온라인 앱 채널은 이미 목표의 69%를 달성해, 남은 예산은 오프라인 매장 연계 캠페인에 집중하는 것이 효율적입니다.</p>
+                    <p class="doc-h">2. 실행 방안</p>
+                    <span class="doc-line"></span><span class="doc-line"></span><span class="doc-line is-short"></span>
+                  </div>
+                </div>
+
+                <!-- 마우스로 AI 답변을 드래그 → 결과물 작성창에 붙여넣기 -->
+                <span class="shift-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#18181b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              </div><!-- //.mock-canvas -->
+            </div><!-- //.shift-view -->
+          </div><!-- //.shift-stage -->
+        </div><!-- //.shift-sticky -->
+      </section><!-- //.sec-shift -->
+
+      <!-- ============ PROBLEM : 문제 제기 (스크롤하면 단어가 채워짐) ============ -->
+      <!-- ============ PROBLEM : 지금 채용 평가의 한계 (화면 고정 + 스크롤 연동) ============ -->
+      <!-- 큰 흰색 로고(주변 메인 컬러 글로우)가 커지며 사라지고, 문장이 단어 단위로 오른쪽으로 번지며 위로 떠오름 → 다음 문장 (ui.js initProblem) -->
+      <section class="sec-problem" data-st-01="pin" data-st-scale="0.8" data-st-fade="0.5" data-problem aria-label="지금 채용 평가의 한계">
+        <div class="problem-sticky" data-st-target>
+          <div class="problem-bg" aria-hidden="true"><img class="problem-logo" src="assets/images/common/logo_aqbar.svg" alt=""></div>
+          <div class="problem-blob" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="problem-bubbles">
+            <div class="pb pb-1" style="--bs:.52;--sp:-60;--c:#4b47f5"><span class="pb-tag">AI 활용</span><div class="pb-art" aria-hidden="true"><div class="pa pa-chat"><i class="cb u"></i><i class="cb a"><s></s><s></s></i><i class="cb a sh"><s></s></i><i class="cdots"><u></u><u></u><u></u></i></div></div><p class="pb-txt">직무 이해도를<br>미리 확인하고 싶어요.</p><span class="pb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2C9.9 2 9 2.9 9 4v3H4C2.9 7 2 7.9 2 9v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg></span></div>
+            <div class="pb pb-2 is-r" style="--bs:.58;--sp:-110;--c:#ec4899"><span class="pb-tag">평가 기준</span><div class="pb-art" aria-hidden="true"><div class="pa pa-score"><div class="r"><b>A</b><em><s style="--w:88%"></s></em><span>88</span></div><div class="r"><b>B</b><em><s style="--w:52%"></s></em><span>52</span></div><div class="r"><b>C</b><em><s style="--w:70%"></s></em><span>70</span></div></div></div><p class="pb-txt">면접관마다<br>기준이 달라요.</p><span class="pb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2C9.9 2 9 2.9 9 4v3H4C2.9 7 2 7.9 2 9v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg></span></div>
+            <div class="pb pb-3" style="--bs:.64;--sp:-150;--c:#0ea5a4"><span class="pb-tag">변별력</span><div class="pb-art" aria-hidden="true"><div class="pa pa-stack"><div class="d d1"><s></s><s></s><s class="sh"></s></div><div class="d d2"><s></s><s></s><s class="sh"></s></div><div class="d d3"><s></s><s></s><s class="sh"></s></div><span class="sim">유사도 97%</span></div></div><p class="pb-txt">결과물이 비슷해<br>변별이 안 돼요.</p><span class="pb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2C9.9 2 9 2.9 9 4v3H4C2.9 7 2 7.9 2 9v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg></span></div>
+            <div class="pb pb-4 is-r" style="--bs:.70;--sp:-90;--c:#f59e0b"><span class="pb-tag">실무 역량</span><div class="pb-art" aria-hidden="true"><div class="pa pa-prof"><div class="pf-top"><i class="pf-av"></i><div class="pf-ln"><s></s><s></s></div></div><div class="pf-chips"><b></b><b class="w2"></b><b class="w3"></b></div><div class="pf-q">?</div></div></div><span class="pb-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2C9.9 2 9 2.9 9 4v3H4C2.9 7 2 7.9 2 9v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></svg></span></div>
+            <div class="pb pb-5" style="--bs:.46;--sp:-80;--c:#4b47f5"><div class="pb-art" aria-hidden="true"><div class="pa pa-ring"><i></i><b>?</b><em class="t1">AI</em><em class="t2">본인</em></div></div></div>
+          </div>
+          <p class="problem-label">지금 채용 평가의 한계</p>
+          <div class="problem-blocks">
+            <p class="problem-txt">결과물만으로는 <em>사고와 판단</em> 과정을 알 수 없고,</p>
+            <p class="problem-txt"><em>기준이</em> 없으니 면접관마다 평가가 달라집니다.</p>
+          </div>
+        </div>
+      </section><!-- //.sec-problem -->
+
+      <!-- ============ PROCESS : Beyond the Answer (화면 고정 → 스크롤 3단계, 왼쪽 비주얼 · 오른쪽 설명 전환) ============ -->
+      <!-- data-scrolly="progress" : 영역 진행도를 3단계로 나눠 [data-idx] is-active, 컨테이너 data-active (ui.js initScrollScene) -->
+      <section class="sec-process" id="process" data-scrolly="progress" data-steps="3" data-scrolly-offset="90">
+        <div class="bt-sticky">
+          <div class="bt-intro">
+            <p class="bt-eyebrow">Beyond the Answer</p>
+            <h2 class="bt-tit txt-title">결과물이 아니라,<br>일하는 과정을 평가합니다.</h2>
+          </div>
+          <div class="inner bt-grid">
+            <div class="bt-left">
+              <div class="bt-stage">
+                <!-- 1 : 과제 읽기 (창 + 표 + 말풍선) -->
+                <div class="bt-visual" data-idx="0" aria-hidden="true">
+                  <div class="pv pv-a">
+                    <div class="pv-win" style="--d:.05s">
+                      <div class="pv-bar"><i></i><i></i><i></i><span>태스크 안내</span></div>
+                      <p class="pv-h">하반기 마케팅 예산 30억 배분안</p>
+                      <div class="pv-sk"><b></b><b class="w70"></b></div>
+                      <div class="pv-tbl">
+                        <div class="is-head"><span>채널</span><span>목표</span><span>누적</span><span>전년 대비</span></div>
+                        <div class="is-hl"><span>온라인(앱)</span><span>4,200</span><span>2,900</span><span>+21%</span></div>
+                        <div><span>오프라인 매장</span><span>3,000</span><span>1,950</span><span>+86%</span></div>
+                        <div><span>글로벌 스토어</span><span>800</span><span>430</span><span>+240%</span></div>
+                      </div>
+                    </div>
+                    <p class="pv-pop" style="--d:.2s"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-search"></use></svg>과정 분석 중</p>
+                    <div class="pv-meter" style="--d:.35s">
+                      <p class="pv-cap"><em>AQbar</em>지표 분석</p>
+                      <ul><li class="is-low"><span>전제 인식·재정의</span><i><b style="--w:25%"></b></i><em>25</em></li><li class="is-low"><span>문제 구조화</span><i><b style="--w:45%"></b></i><em>45</em></li></ul>
+                    </div>
+                    <p class="pv-bub" style="--d:.5s">상반기 진행 성과부터 먼저 얘기해보자.</p>
+                  </div>
+                </div>
+                <!-- 2 : 판단 추적 (겹친 카드 + 하이라이트 말풍선 + 링 게이지) -->
+                <div class="bt-visual" data-idx="1" aria-hidden="true">
+                  <div class="pv pv-b">
+                    <div class="pv-list" style="--d:.05s">
+                      <div class="pv-bar"><i></i><i></i><i></i></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">상반기 광고 성과 데이터 확인</span><em class="pv-tag is-done">완료</em></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">ROAS 지표 기준 검토</span><em class="pv-tag is-rev">검토</em></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">예산 배분안 초안 작성</span><em class="pv-tag is-now">진행 중</em></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">입점 브랜드 파트너십 범위</span><em class="pv-tag is-now">진행 중</em></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">오프라인 매장 교차 쿠폰 안</span><em class="pv-tag is-wait">대기</em></div>
+                      <div class="pv-row"><u></u><span class="pv-rt">AI 제안안 근거 재확인</span><em class="pv-tag is-wait">대기</em></div>
+                    </div>
+                    <div class="pv-card" style="--d:.2s">
+                      <p class="pv-card-t">역할 분담 체계</p>
+                      <p class="pv-card-l">입점 브랜드 파트너십 · 상위 30개 대상</p>
+                      <p class="pv-card-l">PB 사업팀 · 오프라인 매장 교차 쿠폰</p>
+                    </div>
+                    <p class="pv-bub is-hl" style="--d:.38s"><span class="pv-ln">상위 30개 브랜드 전략이니,</span><span class="pv-ln"><mark>30억 중 5억~10억</mark>은</span><span class="pv-ln">따로 배정해야 할 것 같아.</span></p>
+                    <div class="pv-rings" style="--d:.55s">
+                      <div><svg class="pv-ring is-low" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="pv-ring-v" cx="22" cy="22" r="18" style="--v:35"/></svg><b>35</b><span>통합적 추론</span></div>
+                      <div><svg class="pv-ring is-mid" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="pv-ring-v" cx="22" cy="22" r="18" style="--v:55"/></svg><b>55</b><span>자기검증</span></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 3 : 결정·제출 (흐린 에디터 위 모달 + 점수 링) -->
+                <div class="bt-visual" data-idx="2" aria-hidden="true">
+                  <div class="pv pv-c">
+                    <div class="pv-modal" style="--d:.2s">
+                      <p class="pv-modal-t">제출 내용 확인</p>
+                      <p class="pv-modal-s">제출 후에는 수정할 수 없습니다.</p>
+                      <dl><div><dt>결과물</dt><dd>3,780자</dd></div><div><dt>잔여시간</dt><dd>30분</dd></div><div><dt>직무</dt><dd>브랜드 마케팅 기획</dd></div></dl>
+                      <div class="pv-btns"><span>뒤로가기</span><span class="is-main">제출하기</span></div>
+                    </div>
+                    <div class="pv-score" style="--d:.45s">
+                      <svg class="pv-ring is-high" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="pv-ring-v" cx="22" cy="22" r="18" style="--v:85"/></svg>
+                      <b>53</b><span>양호</span>
+                    </div>
+                    <div class="pv-chips" style="--d:.6s"><span>조건부<br>실행안</span><span>근거 기반<br>반론</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bt-right">
+              <span class="bt-line" aria-hidden="true"><i></i></span>
+              <div class="bt-track">
+              <div class="bt-text" data-idx="0" style="--i:0">
+                <p class="bt-num">01 <span>/ 03</span></p>
+                <h3 class="bt-text-tit">문제를 바라보는 능력</h3>
+                <p class="bt-text-desc">주어진 데이터를 해석하고, 각 요소 간의 관계를 파악해 <br>체계적으로 접근하는 능력을 확인합니다.</p>
+                <ul class="bt-tags"><li>전제 인식·재정의</li><li>문제 구조화</li></ul>
+              </div>
+              <div class="bt-text" data-idx="1" style="--i:1">
+                <p class="bt-num">02 <span>/ 03</span></p>
+                <h3 class="bt-text-tit">정보를 검토하고 판단하는 능력</h3>
+                <p class="bt-text-desc">AI가 제시한 대안의 오류 가능성을 인식하고, 서로 다른 관점을 <br>연결해 판단을 발전시키는 능력을 확인합니다.</p>
+                <ul class="bt-tags"><li>통합적 추론</li><li>자기검증</li></ul>
+              </div>
+              <div class="bt-text" data-idx="2" style="--i:2">
+                <p class="bt-num">03 <span>/ 03</span></p>
+                <h3 class="bt-text-tit">해결 방향 결정 및 실행 능력</h3>
+                <p class="bt-text-desc">여러 장단점과 현실적인 제약을 고려해 방향을 선택하고, <br>자신의 판단을 더해 실행 방안을 구체화하는 과정을 확인합니다.</p>
+                <ul class="bt-tags"><li>실행가능성</li><li>논증 구조화</li><li>의사결정</li></ul>
+              </div>
+              </div><!-- //.bt-track -->
+            </div>
+          </div><!-- //.inner -->
+        </div><!-- //.bt-sticky -->
+      </section><!-- //.sec-process -->
+
+      <!-- ============ METRIC : 7개 지표 (위쪽 아이콘 탭 + 스크롤로 하나씩 / 탭 클릭 시 해당 지표로 이동) ============ -->
+      <!-- data-scrolly="progress" data-steps="7" : [data-idx] is-active / is-past, [data-go] 클릭 이동 (ui.js) -->
+      <section class="sec-metric" id="metric" data-scrolly="progress" data-steps="7" aria-label="7개 측정 지표">
+        <div class="metric-sticky">
+          <div class="inner mt2">
+            <div class="mt2-head">
+              <h2 class="metric-tit txt-title" data-reveal="lines">실무에서의 문제해결 역량을<br>7개 지표로 측정합니다</h2>
+              <span class="mt2-pill">7 Metrics</span>
+            </div>
+            <div class="mt2-panel">
+              <div class="mt2-card">
+                <div class="mt2-infos">
+                <div class="mt2-info" data-idx="0"><p class="mt2-no">지표 01</p><strong class="mt2-name">전제 인식·재정의</strong><p class="mt2-desc">문제에 숨겨진 전제와 누락된 정보를 찾아, 무엇을 풀어야 할지 다시 정의한다.</p></div>
+                <div class="mt2-info" data-idx="1"><p class="mt2-no">지표 02</p><strong class="mt2-name">문제 구조화</strong><p class="mt2-desc">복잡한 문제를 핵심 요소로 나누고, 요소 간 관계를 파악한다.</p></div>
+                <div class="mt2-info" data-idx="2"><p class="mt2-no">지표 03</p><strong class="mt2-name">의사결정</strong><p class="mt2-desc">여러 선택지를 비교하고, 무엇을 선택할지 결정한다.</p></div>
+                <div class="mt2-info" data-idx="3"><p class="mt2-no">지표 04</p><strong class="mt2-name">자기검증</strong><p class="mt2-desc">자신의 판단과 AI의 답을 비판적으로 검토하고 수정한다.</p></div>
+                <div class="mt2-info" data-idx="4"><p class="mt2-no">지표 05</p><strong class="mt2-name">논증 구조화</strong><p class="mt2-desc">주장을 근거로 뒷받침하고, 다른 관점에는 논리적으로 대응한다.</p></div>
+                <div class="mt2-info" data-idx="5"><p class="mt2-no">지표 06</p><strong class="mt2-name">실행가능성</strong><p class="mt2-desc">현실의 제약을 고려해 아이디어를 구체적인 실행으로 전환한다.</p></div>
+                <div class="mt2-info" data-idx="6"><p class="mt2-no">지표 07</p><strong class="mt2-name">통합적 추론</strong><p class="mt2-desc">흩어진 정보를 연결해 새로운 관점의 결론을 도출한다.</p></div>
+                </div>
+                <div class="mt-card">
+          <div class="metric-visual" data-idx="0" aria-hidden="true">
+            <div class="hx hx-brief">
+              <div class="hx-card hx-doc"><p class="hx-lab">과제 브리프</p><p class="hx-tit">하반기 마케팅 예산 30억 배분안</p><p class="hx-line">보고서 기준 온라인 광고 <mark>ROAS 9.8</mark></p></div>
+              <div class="hx-col"><div class="hx-block"><i></i><span><b class=""></b><b class="w70"></b></span></div><div class="hx-block"><i></i><span><b class="w80"></b><b class="w50"></b></span></div></div>
+              <p class="hx-chip"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-help"></use></svg>측정 기준이 뭐지?</p>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="1" aria-hidden="true">
+            <div class="hx hx-tree">
+              <p class="hx-node is-root">매출 성장 전략</p>
+              <svg class="hx-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H45M45 16.7V83.3M45 16.7H100M45 50H100M45 83.3H100"/></svg>
+              <div class="hx-brs">
+                <div class="hx-br"><p class="hx-node">신규 유입</p><div class="hx-leaves"><span>광고 노출</span><span>가입 전환율</span></div></div>
+                <div class="hx-br is-on"><p class="hx-node is-on">기존 고객</p><div class="hx-leaves"><span>재구매율 72%</span><span>객단가</span><span>이탈률</span></div></div>
+                <div class="hx-br"><p class="hx-node">채널 효율</p><div class="hx-leaves"><span>채널별 ROAS</span><span>획득 비용</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="2" aria-hidden="true">
+            <div class="hx hx-opts">
+              <div class="hx-card hx-opt"><p class="hx-lab">A안</p><p class="hx-tit">온라인 집중</p><div class="hx-bar"><i style="--w:48%"></i></div><div class="hx-lines"><b></b><b class="w70"></b></div></div>
+              <span class="hx-vs">vs</span>
+              <div class="hx-card hx-opt is-pick"><span class="hx-pick"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check"></use></svg></span><p class="hx-lab">B안</p><p class="hx-tit">채널 분산</p><div class="hx-bar"><i style="--w:82%"></i></div><div class="hx-lines"><b></b><b class="w70"></b></div></div>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="3" aria-hidden="true">
+            <div class="hx hx-ver">
+              <div class="hx-card hx-ai"><p class="hx-lab"><span class="hx-aitag">AI</span>제안 답변</p><p class="hx-line"><s>신규 유입 +40% 예상</s></p><div class="hx-lines"><b></b><b class="w70"></b></div></div>
+              <div class="hx-card hx-fix"><p class="hx-line is-fix"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-refresh"></use></svg>보수적으로 +15%로 수정</p><div class="hx-block"><i></i><span><b class=""></b><b class="w70"></b></span></div></div>
+              <p class="hx-stamp"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check-circle"></use></svg>직접 검토 완료</p>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="4" aria-hidden="true">
+            <div class="hx hx-arg">
+              <div class="hx-claim"><p class="hx-lab">주장</p><p class="hx-bub">신규 유입 효과는 과대 추정됐어요.</p></div>
+              <div class="hx-evs"><p><b>근거 1</b>재구매 72%</p><p><b>근거 2</b>매장 ROAS 14.2</p></div>
+              <div class="hx-card hx-counter">
+                <div class="hx-cr"><span class="hx-tag">반론</span><p>온라인 성장률이 더 높다</p></div>
+                <div class="hx-cr"><span class="hx-tag is-ok">대응</span><p>측정 기준 차이로 설명 가능</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="5" aria-hidden="true">
+            <div class="hx hx-plan">
+              <p class="hx-tit">실행 계획<span class="hx-badge">조건부</span></p>
+              <ol class="hx-steps">
+                <li class="is-done"><i><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check"></use></svg></i><span>파트너사 협의</span></li>
+                <li class="is-now"><i></i><span>소프트 티징 파일럿</span></li>
+                <li><i></i><span>성과 따라 확대</span></li>
+              </ol>
+              <div class="hx-range"><i></i></div>
+            </div>
+          </div>
+          <div class="metric-visual" data-idx="6" aria-hidden="true">
+            <div class="hx hx-sig">
+              <div class="hx-sigs"><p class="hx-pill">매장 ROAS <b>14.2</b></p><p class="hx-pill">외국인 고객 <b>44%</b></p><p class="hx-pill">재구매 <b>72%</b></p></div>
+              <svg class="hx-conv" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17C55 17 45 50 100 50M0 50H100M0 83C55 83 45 50 100 50"/></svg>
+              <div class="hx-card hx-insight">
+                <span class="hx-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-reasoning"></use></svg></span>
+                <div class="hx-in-body"><p class="hx-lab">새로운 관점</p><p class="hx-tit">매장·외국인 채널에 기회</p>
+                  <div class="hx-meta"><span>연결된 근거 <b>3건</b></span><span class="hx-ok"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check-circle"></use></svg>검증됨</span></div></div>
+              </div>
+            </div>
+          </div>
+                </div>
+              </div>
+              <div class="mt2-tabs" role="tablist">
+            <button type="button" class="mt2-tab" data-idx="0" data-go="0" aria-label="지표 01 전제 인식·재정의"><span class="mt2-lab">전제 인식·재정의</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-reframe"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="1" data-go="1" aria-label="지표 02 문제 구조화"><span class="mt2-lab">문제 구조화</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-structure"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="2" data-go="2" aria-label="지표 03 의사결정"><span class="mt2-lab">의사결정</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-decision"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="3" data-go="3" aria-label="지표 04 자기검증"><span class="mt2-lab">자기검증</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-verify"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="4" data-go="4" aria-label="지표 05 논증 구조화"><span class="mt2-lab">논증 구조화</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-argument"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="5" data-go="5" aria-label="지표 06 실행가능성"><span class="mt2-lab">실행가능성</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-feasible"></use></svg></span></button>
+            <button type="button" class="mt2-tab" data-idx="6" data-go="6" aria-label="지표 07 통합적 추론"><span class="mt2-lab">통합적 추론</span><span class="mt2-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-m-reasoning"></use></svg></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- //.sec-metric -->
+
+      <!-- ============ REPORT : 평가 결과 ============ -->
+      <section class="sec-report" id="report">
+        <div class="inner">
+          <div class="report-pin">
+          <div class="sec-head">
+            <h2 class="txt-title" data-reveal="lines">사고 과정을 정량화하고,<br>면접 검증으로 이어갑니다</h2>
+          </div>
+
+          <article class="report-card">
+            <div class="report-score">
+              <div class="rp-sub is-gauge">
+                <div class="rp-gcard"><p class="rp-gt">AQbar 점수</p><div class="rp-gwrap"><svg class="rp-gsvg" viewBox="0 0 160 84" aria-hidden="true"><path class="gg-seg" d="M8.0 79.0A72 72 0 0 1 9.6 65.0L37.0 70.8A44 44 0 0 0 36.0 79.4Z" fill="#c9b8ff" opacity="1"/><path class="gg-seg" d="M10.0 63.0A72 72 0 0 1 14.7 49.7L40.1 61.5A44 44 0 0 0 37.2 69.6Z" fill="#bba6fb" opacity="1"/><path class="gg-seg" d="M15.6 47.9A72 72 0 0 1 23.1 35.9L45.2 53.0A44 44 0 0 0 40.6 60.4Z" fill="#ad94f8" opacity="1"/><path class="gg-seg" d="M24.3 34.3A72 72 0 0 1 34.3 24.3L52.1 46.0A44 44 0 0 0 46.0 52.1Z" fill="#a083f5" opacity="1"/><path class="gg-seg" d="M35.9 23.1A72 72 0 0 1 47.9 15.6L60.4 40.6A44 44 0 0 0 53.0 45.2Z" fill="#9373f1" opacity="1"/><path class="gg-seg" d="M49.7 14.7A72 72 0 0 1 63.0 10.0L69.6 37.2A44 44 0 0 0 61.5 40.1Z" fill="#8664ec" opacity="1"/><path class="gg-seg" d="M65.0 9.6A72 72 0 0 1 79.0 8.0L79.4 36.0A44 44 0 0 0 70.8 37.0Z" fill="#7a57e7" opacity="1"/><path class="gg-seg" d="M81.0 8.0A72 72 0 0 1 95.0 9.6L89.2 37.0A44 44 0 0 0 80.6 36.0Z" fill="#6e4be1" opacity="0.62"/><path class="gg-seg" d="M97.0 10.0A72 72 0 0 1 110.3 14.7L98.5 40.1A44 44 0 0 0 90.4 37.2Z" fill="#e2e1ea" opacity="1"/><path class="gg-seg" d="M112.1 15.6A72 72 0 0 1 124.1 23.1L107.0 45.2A44 44 0 0 0 99.6 40.6Z" fill="#e2e1ea" opacity="1"/><path class="gg-seg" d="M125.7 24.3A72 72 0 0 1 135.7 34.3L114.0 52.1A44 44 0 0 0 107.9 46.0Z" fill="#e2e1ea" opacity="1"/><path class="gg-seg" d="M136.9 35.9A72 72 0 0 1 144.4 47.9L119.4 60.4A44 44 0 0 0 114.8 53.0Z" fill="#e2e1ea" opacity="1"/><path class="gg-seg" d="M145.3 49.7A72 72 0 0 1 150.0 63.0L122.8 69.6A44 44 0 0 0 119.9 61.5Z" fill="#e2e1ea" opacity="1"/><path class="gg-seg" d="M150.4 65.0A72 72 0 0 1 152.0 79.0L124.0 79.4A44 44 0 0 0 123.0 70.8Z" fill="#e2e1ea" opacity="1"/></svg><b class="rp-gnum num" data-count="53">53</b></div><p class="rp-gs">/ 100<span class="report-grade">양호</span></p></div>
+              </div>
+              <div class="rp-sub is-radar">
+                <figure class="report-radar" data-reveal>
+                <svg class="radar" viewBox="-30 0 620 480" role="img" aria-label="7개 지표 레이더 차트 : 전제 인식·재정의 25, 문제 구조화 45, 의사결정 50, 자기검증 55, 논증 구조화 75, 실행가능성 85, 통합적 추론 35"><g class="rd2-grid"><polygon class="rd2-ring r0" points="280.0,86.0 397.3,142.5 426.2,269.4 345.1,371.1 214.9,371.1 133.8,269.4 162.7,142.5"/><polygon class="rd2-ring r1" points="280.0,116.0 373.8,161.2 397.0,262.7 332.1,344.1 227.9,344.1 163.0,262.7 186.2,161.2"/><polygon class="rd2-ring r2" points="280.0,146.0 350.4,179.9 367.7,256.0 319.0,317.1 241.0,317.1 192.3,256.0 209.6,179.9"/><polygon class="rd2-ring r3" points="280.0,176.0 326.9,198.6 338.5,249.4 306.0,290.1 254.0,290.1 221.5,249.4 233.1,198.6"/><polygon class="rd2-ring r4" points="280.0,206.0 303.5,217.3 309.2,242.7 293.0,263.0 267.0,263.0 250.8,242.7 256.5,217.3"/><line class="rd2-spoke" x1="280" y1="236" x2="280.0" y2="86.0"/><line class="rd2-spoke" x1="280" y1="236" x2="397.3" y2="142.5"/><line class="rd2-spoke" x1="280" y1="236" x2="426.2" y2="269.4"/><line class="rd2-spoke" x1="280" y1="236" x2="345.1" y2="371.1"/><line class="rd2-spoke" x1="280" y1="236" x2="214.9" y2="371.1"/><line class="rd2-spoke" x1="280" y1="236" x2="133.8" y2="269.4"/><line class="rd2-spoke" x1="280" y1="236" x2="162.7" y2="142.5"/></g><g class="radar-shape"><polygon class="radar-avg" points="280.0,146.0 352.7,178.0 379.4,258.7 317.7,314.4 246.2,306.3 209.8,252.0 215.5,184.6"/><polygon class="radar-cand" points="280.0,198.5 332.8,193.9 353.1,252.7 315.8,310.3 231.2,337.4 155.7,264.4 239.0,203.3"/><circle class="radar-dot rd2-da" cx="280.0" cy="146.0" r="3.6"/><circle class="radar-dot rd2-da" cx="352.7" cy="178.0" r="3.6"/><circle class="radar-dot rd2-da" cx="379.4" cy="258.7" r="3.6"/><circle class="radar-dot rd2-da" cx="317.7" cy="314.4" r="3.6"/><circle class="radar-dot rd2-da" cx="246.2" cy="306.3" r="3.6"/><circle class="radar-dot rd2-da" cx="209.8" cy="252.0" r="3.6"/><circle class="radar-dot rd2-da" cx="215.5" cy="184.6" r="3.6"/><circle class="radar-dot rd2-dc" cx="280.0" cy="198.5" r="3.6"/><circle class="radar-dot rd2-dc" cx="332.8" cy="193.9" r="3.6"/><circle class="radar-dot rd2-dc" cx="353.1" cy="252.7" r="3.6"/><circle class="radar-dot rd2-dc" cx="315.8" cy="310.3" r="3.6"/><circle class="radar-dot rd2-dc" cx="231.2" cy="337.4" r="3.6"/><circle class="radar-dot rd2-dc" cx="155.7" cy="264.4" r="3.6"/><circle class="radar-dot rd2-dc" cx="239.0" cy="203.3" r="3.6"/></g><g class="rd2-lab"><text class="rd2-v" x="280.0" y="46.0" text-anchor="middle">25</text><text class="rd2-n" x="280.0" y="63.0" text-anchor="middle">전제 인식·재정의</text></g><g class="rd2-lab"><text class="rd2-v" x="476.4" y="121.3" text-anchor="middle">45</text><text class="rd2-n" x="476.4" y="138.3" text-anchor="middle">문제 구조화</text></g><g class="rd2-lab"><text class="rd2-v" x="501.4" y="276.9" text-anchor="middle">50</text><text class="rd2-n" x="501.4" y="293.9" text-anchor="middle">의사결정</text></g><g class="rd2-lab"><text class="rd2-v" x="401.8" y="401.8" text-anchor="middle">55</text><text class="rd2-n" x="401.8" y="418.8" text-anchor="middle">자기검증</text></g><g class="rd2-lab"><text class="rd2-v" x="147.7" y="401.8" text-anchor="middle">75</text><text class="rd2-n" x="147.7" y="418.8" text-anchor="middle">논증 구조화</text></g><g class="rd2-lab"><text class="rd2-v" x="50.6" y="276.9" text-anchor="middle">85</text><text class="rd2-n" x="50.6" y="293.9" text-anchor="middle">실행가능성</text></g><g class="rd2-lab"><text class="rd2-v" x="83.6" y="121.3" text-anchor="middle">35</text><text class="rd2-n" x="83.6" y="138.3" text-anchor="middle">통합적 추론</text></g></svg>
+                <figcaption class="rp-legend"><span class="is-cand">지원자</span><span class="is-avg">지원자 평균</span></figcaption></figure>
+              </div>
+            </div>
+            <div class="report-sw">
+              <div class="sw-col is-strong"><p class="sw-head">강점</p><ul class="sw-list"><li class="sw-th"><span>지표</span><span>점수 · 평가 근거</span></li><li style="--v:85%"><b class="sw-score num" data-count="85">85</b><div><p class="sw-name">실행가능성<span class="sw-turn">턴 9</span></p><p class="sw-desc">협의 결과에 따라 예산 폭을 조정하는 조건부 실행안</p></div></li><li style="--v:75%"><b class="sw-score num" data-count="75">75</b><div><p class="sw-name">논증 구조화<span class="sw-turn">턴 12</span></p><p class="sw-desc">AI 안의 한계를 짚고 예산 분할 근거를 제시</p></div></li></ul></div>
+              <div class="sw-col is-weak"><p class="sw-head">약점</p><ul class="sw-list"><li class="sw-th"><span>지표</span><span>점수 · 평가 근거</span></li><li style="--v:45%"><b class="sw-score num" data-count="45">45</b><div><p class="sw-name">문제 구조화<span class="sw-turn">턴 3</span></p><p class="sw-desc">기존 고객 72%의 재구매와 광고 효과를 구분 안 함</p></div></li><li style="--v:35%"><b class="sw-score num" data-count="35">35</b><div><p class="sw-name">통합적 추론<span class="sw-turn">턴 5</span></p><p class="sw-desc">매장 ROAS 14.2·외국인 44% 신호를 반영 안 함</p></div></li><li style="--v:25%"><b class="sw-score num" data-count="25">25</b><div><p class="sw-name">전제 인식·재정의<span class="sw-turn">턴 1</span></p><p class="sw-desc">보고된 ROAS 9.8을 측정 기준 확인 없이 수용</p></div></li></ul></div>
+            </div>
+            <div class="report-qna">
+              <ol class="qna-list">
+                  <li><span class="qna-pill"><b>Q1</b>문제 구조화</span><p class="qna-q">대상의 72%가 기존 구매자라면,<br>광고의 실제 기여는 얼마인가요?</p></li>
+                  <li><span class="qna-pill"><b>Q2</b>통합적 추론</span><p class="qna-q">매장 ROAS 14.2와 외국인 비중 44%는<br>왜 배분에서 빠졌나요?</p></li>
+                  <li><span class="qna-pill"><b>Q3</b>전제 인식·재정의</span><p class="qna-q">ROAS 9.8은 보고된 값입니다.<br>측정 기준은 확인하셨나요?</p></li>
+                </ol>
+            </div>
+          </article><!-- //.report-card -->
+          </div><!-- //.report-pin -->
+        </div><!-- //.inner -->
+      </section><!-- //.sec-report -->
+
+      <!-- ============ PORTAL : 평가 결과 확인부터 지원자 비교까지 (화면 고정 · 왼쪽 문구 포커스 이동 / 오른쪽 앱 창 전환) -->
+      <!-- data-scrolly="progress" data-steps="3" : [data-idx] is-active / is-past (ui.js initScrollScene) -->
+      <section class="sec-stack" id="portal" data-scrolly="progress" data-steps="3">
+        <div class="sl-sticky">
+          <h2 class="sl-tit" data-reveal="lines">평가 결과 확인부터<br>지원자 비교까지 전부 한곳에서</h2>
+          <div class="sl-grid">
+            <div class="sl-left">
+              <ol class="sl-steps">
+              <li class="sl-step" data-idx="0"><span class="sl-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg></span><div><p class="sl-step-tit"><em class="hl">직무별 평가 현황</em>을 한눈에</p><p class="sl-step-desc">직무별 평가 인원과 평균 점수를 한눈에 확인하고, <br>각 지원자의 평가 리포트를 빠르게 찾아볼 수 있습니다.</p></div></li>
+              <li class="sl-step" data-idx="1"><span class="sl-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.6" height="9" rx="1.6"/><rect x="9.7" y="3" width="4.6" height="18" rx="1.6"/><rect x="16.4" y="8" width="4.6" height="13" rx="1.6"/></svg></span><div><p class="sl-step-tit">상대적 위치부터,<br>역량별 <em class="hl">강점·약점</em>까지</p><p class="sl-step-desc">동일 태스크를 수행한 지원자들의 점수 분포와 평균을 기준으로, <br>개별 지원자가 어떤 역량에서 두각을 나타내고 어떤 부분을 <br>추가로 검증해야 하는지 확인할 수 있습니다.</p></div></li>
+              <li class="sl-step" data-idx="2"><span class="sl-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v6a5 5 0 0 1-10 0V3z"/><path d="M5 5h2v4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM17 5h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2z"/><path d="M10.5 14.5h3V17H16v2.5H8V17h2.5z"/></svg></span><div><p class="sl-step-tit">이 지원자, 같은 태스크 안에서는 <em class="hl">어느 수준</em>일까?</p><p class="sl-step-desc">같은 평가 과제를 수행한 지원자들의 총점과 세부 역량을 <br>다양한 그래프로 비교해, 채용 판단에 필요한 근거를 확보할 수 있습니다.</p></div></li>
+              </ol>
+            </div>
+            <div class="sl-right">
+              <div class="sl-glow" aria-hidden="true"></div>
+              <div class="sl-wins" aria-hidden="true">
+              <div class="sl-win" data-idx="0">
+              <figure class="mock-browser">
+                <div class="mock-bar" aria-hidden="true"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-url">AQbar Client Portal</span></div>
+                <div class="mock-view" data-mock-view aria-hidden="true"><div class="mock-canvas">
+<div class="ap-app">
+                    <aside class="ap-side">
+                      <div>
+                        <div class="ap-logo"><img src="assets/images/common/logo_aqbar.svg" alt="AQbar"><span class="ap-fold"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-fold"></use></svg></span></div>
+                        <ul class="ap-nav">
+                          <li class="is-active"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-grid"></use></svg>대시보드</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chart"></use></svg>결과 비교</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-users"></use></svg>담당자 관리</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg>내 정보</li>
+                        </ul>
+                      </div>
+                      <div class="ap-me"><span class="ap-av"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg></span><b>담당자</b><span class="ap-bell"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-bell"></use></svg><i>12</i></span><span class="ap-out"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-logout"></use></svg></span></div>
+                    </aside>
+                    <div class="ap-main">
+                      <div class="ap-left">
+                        <h3 class="ap-hello"><span>안녕하세요!</span> 담당자님.</h3>
+                        <p class="ap-hello-sub">AI 기반 역량 평가의 주요 지표와 리포트 등록·관리 현황을 한눈에 확인하세요.</p>
+                        <dl class="ap-stats">
+                          <div><dt>최근 7일 새 리포트</dt><dd><b>17</b>건 / 90</dd><i class="ap-pg"><u style="width:19%"></u></i></div>
+                          <div><dt>14일 내 삭제 예정</dt><dd><b>5</b>건 / 90</dd><i class="ap-pg is-p"><u style="width:6%"></u></i></div>
+                          <div><dt>우수 판정</dt><dd><b>14</b>건 / 90</dd><i class="ap-pg is-l"><u style="width:16%"></u></i></div>
+                        </dl>
+                        <p class="ap-sec">직무별 현황<span>5개 직무 · 총 90건</span></p>
+                        <div class="ap-jobs"><div class="ap-jobs-track"><div class="ap-job">
+                          <p class="ap-job-h">서비스 기획<span>18건</span></p>
+                          <p class="ap-job-n"><b>2명</b>우수 등급</p>
+                          <div class="ap-seglab"><span style="flex:11">11%</span><span style="flex:28">28%</span><span style="flex:44">44%</span><span style="flex:17">17%</span></div>
+                          <div class="ap-seg"><i class="s0" style="flex:11"></i><i class="s1" style="flex:28"></i><i class="s2" style="flex:44"></i><i class="s3" style="flex:17"></i></div>
+                          <ul class="ap-leg"><li><i class="s0"></i>우수 <em>11%</em></li><li><i class="s1"></i>양호 <em>28%</em></li><li><i class="s2"></i>보통 <em>44%</em></li><li><i class="s3"></i>미흡 <em>17%</em></li></ul>
+                          <p class="ap-job-link tour-row">TSA-PM-001 상위 3명 비교 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></p></div><div class="ap-job tour-job">
+                          <p class="ap-job-h">퍼포먼스 마케팅<span>24건</span></p>
+                          <p class="ap-job-n"><b>6명</b>우수 등급</p>
+                          <div class="ap-seglab"><span style="flex:25">25%</span><span style="flex:38">38%</span><span style="flex:21">21%</span><span style="flex:17">17%</span></div>
+                          <div class="ap-seg"><i class="s0" style="flex:25"></i><i class="s1" style="flex:38"></i><i class="s2" style="flex:21"></i><i class="s3" style="flex:17"></i></div>
+                          <ul class="ap-leg"><li><i class="s0"></i>우수 <em>25%</em></li><li><i class="s1"></i>양호 <em>38%</em></li><li><i class="s2"></i>보통 <em>21%</em></li><li><i class="s3"></i>미흡 <em>17%</em></li></ul>
+                          <p class="ap-job-link tour-row">TSA-MKT-001 상위 3명 비교 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></p></div><div class="ap-job tour-job"><p class="ap-job-h">브랜드 마케팅<span>16건</span></p><p class="ap-job-n"><b>3명</b>우수 등급</p><div class="ap-seglab"><span style="flex:19">19%</span><span style="flex:31">31%</span><span style="flex:36">36%</span><span style="flex:14">14%</span></div><div class="ap-seg"><i class="s0" style="flex:19"></i><i class="s1" style="flex:31"></i><i class="s2" style="flex:36"></i><i class="s3" style="flex:14"></i></div><ul class="ap-leg"><li><i class="s0"></i>우수 <em>19%</em></li><li><i class="s1"></i>양호 <em>31%</em></li><li><i class="s2"></i>보통 <em>36%</em></li><li><i class="s3"></i>미흡 <em>14%</em></li></ul><p class="ap-job-link tour-row">TSA-BRD-001 상위 3명 비교 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></p></div><div class="ap-job tour-job"><p class="ap-job-h">콘텐츠 기획<span>14건</span></p><p class="ap-job-n"><b>2명</b>우수 등급</p><div class="ap-seglab"><span style="flex:14">14%</span><span style="flex:29">29%</span><span style="flex:43">43%</span><span style="flex:14">14%</span></div><div class="ap-seg"><i class="s0" style="flex:14"></i><i class="s1" style="flex:29"></i><i class="s2" style="flex:43"></i><i class="s3" style="flex:14"></i></div><ul class="ap-leg"><li><i class="s0"></i>우수 <em>14%</em></li><li><i class="s1"></i>양호 <em>29%</em></li><li><i class="s2"></i>보통 <em>43%</em></li><li><i class="s3"></i>미흡 <em>14%</em></li></ul><p class="ap-job-link tour-row">TSA-CTN-001 상위 3명 비교 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></p></div><div class="ap-job tour-job"><p class="ap-job-h">데이터 분석<span>18건</span></p><p class="ap-job-n"><b>4명</b>우수 등급</p><div class="ap-seglab"><span style="flex:22">22%</span><span style="flex:33">33%</span><span style="flex:28">28%</span><span style="flex:17">17%</span></div><div class="ap-seg"><i class="s0" style="flex:22"></i><i class="s1" style="flex:33"></i><i class="s2" style="flex:28"></i><i class="s3" style="flex:17"></i></div><ul class="ap-leg"><li><i class="s0"></i>우수 <em>22%</em></li><li><i class="s1"></i>양호 <em>33%</em></li><li><i class="s2"></i>보통 <em>28%</em></li><li><i class="s3"></i>미흡 <em>17%</em></li></ul><p class="ap-job-link tour-row">TSA-DAT-001 상위 3명 비교 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></p></div></div></div>
+                      </div>
+                      <aside class="ap-panel">
+                        <p class="ap-panel-t">확인할 일</p>
+                        <ul class="ap-todo"><li><div><p class="ap-tag"><i></i>삭제 예정</p><p class="ap-todo-t">TSA-MKT-C90 · 한지우 · 퍼포먼스 마케팅</p></div><span class=ap-d>D-6</span><span class="ap-chip">내려받기</span></li><li><div><p class="ap-tag is-new"><i></i>신규</p><p class="ap-todo-t">서비스 기획 새 리포트 4건이 최근 7일 안에 게시됐습니다.</p></div><span class="ap-chip">보기</span></li><li><div><p class="ap-tag"><i></i>삭제 예정</p><p class="ap-todo-t">TSA-MKT-C89 · 임하늘 · 퍼포먼스 마케팅</p></div><span class=ap-d>D-8</span><span class="ap-chip">내려받기</span></li><li><div><p class="ap-tag is-new"><i></i>신규</p><p class="ap-todo-t">퍼포먼스 마케팅 새 리포트 4건이 최근 7일 안에 게시됐습니다.</p></div><span class="ap-chip">보기</span></li></ul>
+                      </aside>
+                      <div class="ap-table">
+                        <p class="ap-table-t">평가 리포트 <span>90건</span></p>
+                        <ul class="ap-thead"><li><span class="c-box"></span><span>지원번호</span><span>이름</span><span>직무</span><span>태스크</span><span>총점</span><span>평가일</span><span>파기 예정</span><span>등급</span></li></ul>
+                        <ul class="ap-trows"><li><span class="c-box"></span><b>TSA-PM-C01</b><span>홍길동</span><span>서비스 기획</span><span class="c-mut">TEST-TASK-01</span><span>5 / 100</span><span>2026-10-20</span><span class="ap-chip is-gray">파기 D-180</span><span class="ap-chip is-gray">미흡</span></li><li><span class="c-box"></span><b>TSA-MKT-C02</b><span>김민준</span><span>퍼포먼스 마케팅</span><span class="c-mut">TEST-TASK-01</span><span>12 / 100</span><span>2026-10-20</span><span class="ap-chip is-gray">파기 D-178</span><span class="ap-chip is-gray">미흡</span></li></ul>
+                      </div>
+                    </div><!-- //.ap-main -->
+                  </div><!-- //.ap-app -->
+                </div></div>
+              </figure>
+              </div>
+              <div class="sl-win" data-idx="1">
+              <figure class="mock-browser">
+                <div class="mock-bar" aria-hidden="true"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-url">AQbar Client Portal</span></div>
+                <div class="mock-view" data-mock-view aria-hidden="true"><div class="mock-canvas">
+<div class="ap-app"><aside class="ap-side">
+                      <div>
+                        <div class="ap-logo"><img src="assets/images/common/logo_aqbar.svg" alt="AQbar"><span class="ap-fold"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-fold"></use></svg></span></div>
+                        <ul class="ap-nav">
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-grid"></use></svg>대시보드</li>
+                          <li class="is-active"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chart"></use></svg>결과 비교</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-users"></use></svg>담당자 관리</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg>내 정보</li>
+                        </ul>
+                      </div>
+                      <div class="ap-me"><span class="ap-av"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg></span><b>담당자</b><span class="ap-bell"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-bell"></use></svg><i>12</i></span><span class="ap-out"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-logout"></use></svg></span></div>
+                    </aside></div>
+<div class="tour-report ap-rep is-shown rep-anim">
+                    <div class="ap-rep-in">
+                      <p class="ap-crumb"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-left"></use></svg>평가 리포트 목록</p>
+                      <div class="ap-rep-head"><h3 class="ap-rep-t">리포트 상세</h3><span class="ap-pillbtn tour-btn"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-compare"></use></svg>이 태스크 전원 비교</span></div>
+                      <div class="ap-r1">
+                        <div class="ap-card ap-main-card">
+                          <p class="ap-name">테스트 마케터 C</p>
+                          <div class="ap-kpis">
+                            <div class="is-p"><p>이 지원자 총점<span>총점</span></p><b>81<small>점</small></b><em>우수 등급</em></div>
+                            <div class="is-d"><p>응시자 중 순위<span>순위</span></p><b>6<small>/42</small></b><em>총점 기준</em></div>
+                            <div><p>태스크 평균<span class="is-k">평균</span></p><b>60<small>점</small></b><em>이 지원자 +21</em></div>
+                          </div>
+                          <div class="ap-dist">
+                            <p class="ap-dist-t">총점 분포 <span>10점 구간별 인원</span></p>
+                            <div class="ap-dist-body">
+                              <div class="ap-top"><b>상위 14<small>%</small></b><p>동일 태스크 응시자 42명 중 <strong>6위</strong><br>전체 평균보다 <strong>21점</strong> 높습니다.</p></div>
+                              <svg class="ap-lolli" viewBox="0 0 448 206" aria-hidden="true"><defs><linearGradient id="apG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dbe2"/></linearGradient><linearGradient id="apP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3dbf8"/><stop offset="1" stop-color="#5b36d4"/></linearGradient></defs><circle style="--i:0" cx="24" cy="168" r="2.5" fill="#c3c6cf"/><line style="--i:0" x1="24" y1="171" x2="24" y2="170" stroke="#e1e3e9"/><circle style="--i:0" cx="24" cy="190" r="12" fill="#f1f2f5"/><text style="--i:0" x="24" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">0</text><circle style="--i:1" cx="68" cy="160" r="2.5" fill="#c3c6cf"/><line style="--i:1" x1="68" y1="163" x2="68" y2="170" stroke="#e1e3e9"/><circle style="--i:1" cx="68" cy="190" r="12" fill="#f1f2f5"/><text style="--i:1" x="68" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">10</text><circle style="--i:2" cx="112" cy="152" r="2.5" fill="#c3c6cf"/><line style="--i:2" x1="112" y1="155" x2="112" y2="170" stroke="#e1e3e9"/><circle style="--i:2" cx="112" cy="190" r="12" fill="#f1f2f5"/><text style="--i:2" x="112" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">20</text><circle style="--i:3" cx="156" cy="144" r="2.5" fill="#c3c6cf"/><line style="--i:3" x1="156" y1="147" x2="156" y2="170" stroke="#e1e3e9"/><circle style="--i:3" cx="156" cy="190" r="12" fill="#f1f2f5"/><text style="--i:3" x="156" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">30</text><circle style="--i:4" cx="200" cy="128" r="2.5" fill="#c3c6cf"/><line style="--i:4" x1="200" y1="131" x2="200" y2="170" stroke="#e1e3e9"/><circle style="--i:4" cx="200" cy="190" r="12" fill="#f1f2f5"/><text style="--i:4" x="200" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">40</text><circle style="--i:5" cx="244" cy="84" r="2.5" fill="#c3c6cf"/><line style="--i:5" x1="244" y1="87" x2="244" y2="170" stroke="#e1e3e9"/><circle style="--i:5" cx="244" cy="190" r="12" fill="#f1f2f5"/><text style="--i:5" x="244" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">50</text><rect class="rb" style="--i:6" x="278" y="40" width="20" height="150" rx="10" fill="url(#apG)"/><circle style="--i:6" cx="288" cy="42" r="3" fill="#b5b8c2"/><line style="--i:6" x1="288" y1="46" x2="288" y2="170" stroke="#e1e3e9"/><rect style="--i:6" x="266" y="6" width="44" height="22" rx="11" fill="#4a4a50"/><text style="--i:6" x="288" y="21" class="ap-pill" text-anchor="middle">평균</text><circle style="--i:6" cx="288" cy="190" r="12" fill="#f1f2f5"/><text style="--i:6" x="288" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">60</text><circle style="--i:7" cx="332" cy="100" r="2.5" fill="#c3c6cf"/><line style="--i:7" x1="332" y1="103" x2="332" y2="170" stroke="#e1e3e9"/><circle style="--i:7" cx="332" cy="190" r="12" fill="#f1f2f5"/><text style="--i:7" x="332" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">70</text><rect class="rb" style="--i:8" x="366" y="112" width="20" height="78" rx="10" fill="url(#apP)"/><line style="--i:8" x1="376" y1="92" x2="376" y2="150" stroke="#18181b" stroke-width="2"/><circle style="--i:8" cx="376" cy="92" r="3.5" fill="#18181b"/><rect style="--i:8" x="356" y="62" width="40" height="22" rx="11" fill="#5b36d4"/><text style="--i:8" x="376" y="77" class="ap-pill" text-anchor="middle">4명</text><circle style="--i:8" cx="376" cy="190" r="12" fill="#18181b"/><text style="--i:8" x="376" y="194" class="ap-ax" fill="#fff" text-anchor="middle" style="fill:#fff">80</text><circle style="--i:9" cx="420" cy="160" r="2.5" fill="#c3c6cf"/><line style="--i:9" x1="420" y1="163" x2="420" y2="170" stroke="#e1e3e9"/><circle style="--i:9" cx="420" cy="190" r="12" fill="#f1f2f5"/><text style="--i:9" x="420" y="194" class="ap-ax" fill="#8b8f9a" text-anchor="middle" style="fill:#8b8f9a">90</text></svg>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="ap-card ap-info">
+                          <p class="ap-card-t">지원자 정보</p>
+                          <ul><li><span>지원 번호</span><b>TSA-PM-C03</b></li><li><span>직무</span><b>퍼포먼스 마케팅</b></li><li><span>태스크</span><b>TEST-TASK-01</b></li><li><span>평가일</span><b>2026-10-20</b></li><li><span>게시일</span><b>2026-10-21</b></li><li><span>파기 예정</span><b>2027-04-19 <span class="ap-dtag">D-179</span></b></li></ul>
+                          <div class="ap-info-btns"><span class="is-dark">리포트 다운로드<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-arrow-up-right"></use></svg></span><span>미리보기</span></div>
+                        </div>
+                      </div>
+                      <div class="ap-r2">
+                        <div class="ap-card ap-sw"><span class="rep-cursor" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M131 112C131 74 156 56 184 66C192 69 198 74 205 80L424 262C450 284 458 308 440 326C430 336 418 340 404 340L322 340C300 340 284 348 270 366L207 444C189 466 164 462 150 444C140 431 138 418 137 402Z" fill="#111" stroke="#fff" stroke-width="30" stroke-linejoin="round"/></svg></span>
+                          <p class="ap-card-t">평균 대비 강점·약점<span class="ap-lg"><i></i>이 지원자<i class="is-l"></i>태스크 평균</span></p>
+                          <p class="ap-card-s">이 지원자의 역량별 점수를 태스크 평균과 비교합니다.</p>
+                          <svg class="ap-bars" viewBox="0 0 520 252" aria-hidden="true"><text x="0" y="24" class="ap-ax">100</text><text x="0" y="62" class="ap-ax">80</text><text x="0" y="100" class="ap-ax">60</text><text x="0" y="138" class="ap-ax">40</text><text x="0" y="176" class="ap-ax">20</text><text x="0" y="214" class="ap-ax">0</text><text x="62" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="62" dy="0">전제 인식 및</tspan><tspan x="62" dy="13">재정의</tspan></text><text x="128" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="128" dy="0">문제 구조화</tspan></text><text x="194" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="194" dy="0">의사 결정</tspan></text><text x="260" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="260" dy="0">자기 검증</tspan></text><text x="326" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="326" dy="0">논증 구조화</tspan></text><text x="392" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="392" dy="0">실행 가능성</tspan></text><text x="458" y="232" class="ap-ax is-x" text-anchor="middle"><tspan x="458" dy="0">통합적 추론</tspan></text><rect x="37" y="65.6" width="22" height="144.4" rx="4" fill="#eceef3"/><rect x="65" y="99.8" width="22" height="110.2" rx="4" fill="#f1f2f6"/><rect x="103" y="37.1" width="22" height="172.9" rx="4" fill="#eceef3"/><rect x="131" y="96.0" width="22" height="114.0" rx="4" fill="#f1f2f6"/><rect x="169" y="75.1" width="22" height="134.9" rx="4" fill="#eceef3"/><rect x="197" y="96.0" width="22" height="114.0" rx="4" fill="#f1f2f6"/><rect x="235" y="42.8" width="22" height="167.2" rx="4" fill="#8590a8"/><rect x="263" y="126.4" width="22" height="83.6" rx="4" fill="#c9cdd9"/><line x1="246" y1="36.8" x2="246" y2="42.8" stroke="#4f5160" stroke-width="1.5"/><rect x="230" y="16.8" width="32" height="20" rx="10" fill="#4f5160"/><text x="246" y="30.8" class="ap-pill" text-anchor="middle">88</text><rect x="301" y="54.2" width="22" height="155.8" rx="4" fill="#eceef3"/><rect x="329" y="111.2" width="22" height="98.8" rx="4" fill="#f1f2f6"/><rect x="367" y="78.9" width="22" height="131.1" rx="4" fill="#eceef3"/><rect x="395" y="103.6" width="22" height="106.4" rx="4" fill="#f1f2f6"/><rect x="433" y="88.4" width="22" height="121.6" rx="4" fill="#eceef3"/><rect x="461" y="77.0" width="22" height="133.0" rx="4" fill="#f1f2f6"/></svg>
+                          <div class="ap-tip"><p>자기 검증</p><dl><div><dt>평균 점수</dt><dd>44점</dd></div><div><dt>지원자 점수</dt><dd>88점</dd></div><div><dt>점수 차이</dt><dd class="is-up">+44점</dd></div></dl></div>
+                        </div>
+                        <div class="ap-card ap-ds">
+                          <p class="ap-card-t">지표별 분포<span class="ap-lg is-s"><i class="is-b"></i>가운데 50%</span></p>
+                          <p class="ap-card-s">상자 = 가운데 50%, 세로 선 = 평균, 삼각형 = 이 지원자입니다.</p>
+                          <ul class="ap-dlist"><li><span class="ap-dl">전제 인식 및 재정의</span><span class="ap-track"><i class="ap-box" style="left:50%;width:12%"></i><i class="ap-tick" style="left:56%"></i><i class="ap-tri" style="left:70%"></i></span><b class="ap-score">76점</b></li><li><span class="ap-dl">문제 구조화</span><span class="ap-track"><i class="ap-box" style="left:58%;width:14%"></i><i class="ap-tick" style="left:66%"></i><i class="ap-tri" style="left:80%"></i></span><b class="ap-score">91점</b></li><li><span class="ap-dl">의사 결정</span><span class="ap-track"><i class="ap-box" style="left:58%;width:14%"></i><i class="ap-tick" style="left:66%"></i><i class="ap-tri" style="left:67%"></i></span><b class="ap-score">71점</b></li><li><span class="ap-dl">자기 검증</span><span class="ap-track"><i class="ap-box" style="left:45%;width:13%"></i><i class="ap-tick" style="left:52%"></i><i class="ap-tri" style="left:77%"></i></span><b class="ap-score">88점</b></li><li><span class="ap-dl">논증 구조화</span><span class="ap-track"><i class="ap-box" style="left:40%;width:15%"></i><i class="ap-tick" style="left:47%"></i><i class="ap-tri" style="left:73%"></i></span><b class="ap-score">82점</b></li><li><span class="ap-dl">실행 가능성</span><span class="ap-track"><i class="ap-box" style="left:60%;width:12%"></i><i class="ap-tick" style="left:66%"></i><i class="ap-tri" style="left:64%"></i></span><b class="ap-score">69점</b></li><li><span class="ap-dl">통합적 추론</span><span class="ap-track"><i class="ap-box" style="left:56%;width:14%"></i><i class="ap-tick" style="left:63%"></i><i class="ap-tri" style="left:60%"></i></span><b class="ap-score">64점</b></li></ul>
+                        </div>
+                      </div>
+                      <div class="ap-r3">
+                        <div class="ap-card ap-bh">
+                          <p class="ap-card-t">사고 행동 프로필<span class="ap-lg"><i></i>이 지원자<i class="is-o"></i>태스크 평균</span></p>
+                          <p class="ap-card-s">대화에서 보인 사고 행동(태그) 횟수. 막대 = 이 지원자, 원 = 태스크 평균입니다.</p>
+                          <ul class="ap-blist"><li><span class="ap-bl">탐색</span><span class="ap-btrack"><i class="ap-bbar" style="width:75.0%"></i><i class="ap-bavg" style="left:75.0%"></i><em style="left:calc(75.0% + 10px)">3</em></span></li><li><span class="ap-bl">정의</span><span class="ap-btrack"><i class="ap-bbar" style="width:50.0%"></i><i class="ap-bavg" style="left:50.0%"></i><em style="left:calc(50.0% + 10px)">2</em></span></li><li><span class="ap-bl">가정</span><span class="ap-btrack"><i class="ap-bbar" style="width:0.0%"></i><i class="ap-bavg" style="left:0.0%"></i><em style="left:calc(0.0% + 10px)">0</em></span></li><li><span class="ap-bl">분해</span><span class="ap-btrack"><i class="ap-bbar" style="width:75.0%"></i><i class="ap-bavg" style="left:37.5%"></i><em style="left:calc(75.0% + 10px)">3</em></span></li><li><span class="ap-bl">비교</span><span class="ap-btrack"><i class="ap-bbar" style="width:75.0%"></i><i class="ap-bavg" style="left:62.5%"></i><em style="left:calc(75.0% + 10px)">3</em></span></li><li><span class="ap-bl">선택</span><span class="ap-btrack"><i class="ap-bbar" style="width:0.0%"></i><i class="ap-bavg" style="left:37.5%"></i><em style="left:calc(0.0% + 10px)">0</em></span></li><li><span class="ap-bl">검증</span><span class="ap-btrack"><i class="ap-bbar" style="width:75.0%"></i><i class="ap-bavg" style="left:37.5%"></i><em style="left:calc(75.0% + 10px)">3</em></span></li><li><span class="ap-bl">수정</span><span class="ap-btrack"><i class="ap-bbar" style="width:0.0%"></i><i class="ap-bavg" style="left:0.0%"></i><em style="left:calc(0.0% + 10px)">0</em></span></li><li><span class="ap-bl">구체화</span><span class="ap-btrack"><i class="ap-bbar" style="width:75.0%"></i><i class="ap-bavg" style="left:75.0%"></i><em style="left:calc(75.0% + 10px)">3</em></span></li><li><span class="ap-bl">종합</span><span class="ap-btrack"><i class="ap-bbar" style="width:50.0%"></i><i class="ap-bavg" style="left:37.5%"></i><em style="left:calc(50.0% + 10px)">2</em></span></li></ul>
+                        </div>
+                        <div class="ap-card ap-qa">
+                          <p class="ap-card-t">맞춤 면접 질문<span class="ap-card-n">약점 지표 기반</span></p>
+                          <ul class="tour-qna"><li class="tour-q"><span class="ap-qtag">문제 구조화</span><p>대상의 72%가 기존 구매자라면, 광고의 실제 기여는 얼마인가요?</p></li><li class="tour-q"><span class="ap-qtag">통합적 추론</span><p>매장 ROAS 14.2와 외국인 비중 44%는 왜 배분에서 빠졌나요?</p></li><li class="tour-q"><span class="ap-qtag">전제 인식·재정의</span><p>ROAS 9.8은 보고된 값입니다. 측정 기준은 확인하셨나요?</p></li></ul>
+                        </div>
+                      </div>
+                    </div><!-- //.ap-rep-in -->
+                    <div class="tour-comparebar"><span><b>2명 선택</b>퍼포먼스 마케팅 · TSA-MKT-001</span><span class="ap-cmp-btn">나란히 비교</span></div>
+                    <p class="tour-toast"><svg class="ico-sm"><use href="assets/images/icon/ico_sprite.svg#ico-check-circle"></use></svg>리포트를 PDF로 내려받고 있어요</p>
+                  </div><!-- //.tour-report -->
+                </div></div>
+              </figure>
+              </div>
+              <div class="sl-win" data-idx="2">
+              <figure class="mock-browser">
+                <div class="mock-bar" aria-hidden="true"><span class="mock-dots"><i></i><i></i><i></i></span><span class="mock-url">AQbar Client Portal</span></div>
+                <div class="mock-view" data-mock-view aria-hidden="true"><div class="mock-canvas">
+<div class="ap-app"><aside class="ap-side">
+                      <div>
+                        <div class="ap-logo"><img src="assets/images/common/logo_aqbar.svg" alt="AQbar"><span class="ap-fold"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-fold"></use></svg></span></div>
+                        <ul class="ap-nav">
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-grid"></use></svg>대시보드</li>
+                          <li class="is-active"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chart"></use></svg>결과 비교</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-users"></use></svg>담당자 관리</li>
+                          <li><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg>내 정보</li>
+                        </ul>
+                      </div>
+                      <div class="ap-me"><span class="ap-av"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-user"></use></svg></span><b>담당자</b><span class="ap-bell"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-bell"></use></svg><i>12</i></span><span class="ap-out"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-logout"></use></svg></span></div>
+                    </aside>
+<div class="cm-wrap">
+                    <div class="cm-in" data-cm-in>
+                      <p class="ap-crumb"><svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-left"></use></svg>태스크 목록</p>
+                      <div class="cm-head">
+                        <div><h3 class="cm-t">지원자 비교<span>태스크 TSA-MKT-001</span></h3><p class="cm-d">같은 태스크 지원자를 한눈에 비교합니다. 기준 지원자를 고르면 모든 그래프가 그 사람을 강조합니다.</p></div>
+                        <div class="cm-kpi"><div data-cm-a="0"><p>응시자</p><b>3<small>명</small></b></div><div data-cm-a="0" style="--i:1"><p>우수 이상</p><b>33<small>%</small></b></div></div>
+                      </div>
+                      <div class="cm-card cm-rank">
+                        <p class="cm-ct">총점 순위</p>
+                        <div class="cm-rank-in">
+                          <div class="cm-rk-l">
+                            <div class="cm-rk-top"><div><p class="cm-rk-n">테스트 마케터A</p><p class="cm-rk-s"><b>81</b>점<span>1위 / 3명</span><span>+20 평균대비</span></p></div><div class="cm-rk-btns"><span>1위 테스트 마케터A<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></span><span class="is-dark">개인 분석 보기<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></span></div></div>
+                            <svg class="cm-lolli" viewBox="0 0 540 184" aria-hidden="true"><defs><linearGradient id="cmBandG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d3d5dd"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><text x="0" y="153.0" class="cm-ax">0</text><text x="0" y="120.5" class="cm-ax">25</text><text x="0" y="88.0" class="cm-ax">50</text><text x="0" y="55.5" class="cm-ax">75</text><text x="0" y="23.0" class="cm-ax">100</text><rect x="36" y="14" width="112" height="166" rx="6" class="cm-band" data-cm-a="0"/><line x1="36" x2="540" y1="70.7" y2="70.7" class="cm-avgline"/><text x="540" y="64.7" text-anchor="end" class="cm-ax is-k">평균 61점</text><g class="cm-st is-sel" style="--i:0" data-cm-st><line x1="92" x2="92" y1="44.7" y2="150"/><circle cx="92" cy="44.7" r="4"/></g><g data-cm-a="0" style="--i:0"><rect x="75" y="14.7" width="34" height="20" rx="10" class="cm-bub"/><text x="92" y="28.7" text-anchor="middle" class="cm-bubt">81</text><rect x="44" y="160" width="96" height="20" rx="10" class="cm-pill"/><text x="92" y="173.5" text-anchor="middle" class="cm-pillt">테스트 마케터A</text></g><g class="cm-st" style="--i:1" data-cm-st><line x1="290" x2="290" y1="72.0" y2="150"/><circle cx="290" cy="72.0" r="3"/></g><g data-cm-a="0" style="--i:1"><text x="290" y="64.0" text-anchor="middle" class="cm-ax">60</text><text x="290" y="173.5" text-anchor="middle" class="cm-ax is-n">테스트 마케터B</text></g><g class="cm-st" style="--i:2" data-cm-st><line x1="488" x2="488" y1="95.4" y2="150"/><circle cx="488" cy="95.4" r="3"/></g><g data-cm-a="0" style="--i:2"><text x="488" y="87.4" text-anchor="middle" class="cm-ax">42</text><text x="488" y="173.5" text-anchor="middle" class="cm-ax is-n">테스트 마케터C</text></g></svg>
+                          </div>
+                          <div class="cm-rk-r">
+                            <div class="cm-tiles"><div class="is-p" data-cm-a="0"><p>최고<em>테스트 마케터A</em></p><b>81<small>점</small></b></div><div class="is-d" data-cm-a="0" style="--i:1"><p>최저<em>테스트 마케터C</em></p><b>42<small>점</small></b></div><div data-cm-a="0" style="--i:2"><p>중앙값</p><b>60<small>점</small></b></div><div data-cm-a="0" style="--i:3"><p>평균</p><b>61<small>점</small></b></div></div>
+                            <p class="cm-ds">판정 분포</p>
+                            <div class="cm-dn"><svg class="cm-donut" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" class="cm-dbg"/><circle class="cm-dseg s0" cx="42" cy="42" r="32" pathLength="100" data-cm-seg="0"/><circle class="cm-dseg s1" cx="42" cy="42" r="32" pathLength="100" data-cm-seg="1"/><circle class="cm-dseg s2" cx="42" cy="42" r="32" pathLength="100" data-cm-seg="2"/></svg><b class="cm-dn-n">3<small>명</small></b><ul class="cm-dleg"><li><i class="s0"></i>우수<em>33%</em><u>(1명)</u></li><li><i class="s1"></i>양호<em>33%</em><u>(1명)</u></li><li><i class="s2"></i>보통<em>33%</em><u>(1명)</u></li><li class="is-off"><i class="s3"></i>미흡<em>0%</em><u>(0명)</u></li></ul></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="cm-r2">
+                        <div class="cm-card"><p class="cm-ct">지표별 분포<span class="ap-lg is-s"><i class="is-b"></i>가운데 50%<i class="cm-lt"></i>평균<i class="cm-ltri"></i>기준 지원자</span></p><ul class="cm-dlist"><li data-cm-a="1" style="--i:0"><span class="cm-dl">전제 인식</span><span class="cm-track"><i class="cm-box" style="left:48%;width:22%"></i><i class="cm-tick" style="left:61%"></i><i class="cm-tri" style="left:84%"></i></span><b class="cm-score">84점</b></li><li data-cm-a="1" style="--i:1"><span class="cm-dl">문제 구조화</span><span class="cm-track"><i class="cm-box" style="left:46%;width:20%"></i><i class="cm-tick" style="left:60%"></i><i class="cm-tri" style="left:79%"></i></span><b class="cm-score">79점</b></li><li data-cm-a="1" style="--i:2"><span class="cm-dl">의사결정</span><span class="cm-track"><i class="cm-box" style="left:40%;width:25%"></i><i class="cm-tick" style="left:58%"></i><i class="cm-tri" style="left:88%"></i></span><b class="cm-score">88점</b></li><li data-cm-a="1" style="--i:3"><span class="cm-dl">자기검증</span><span class="cm-track"><i class="cm-box" style="left:44%;width:19%"></i><i class="cm-tick" style="left:56%"></i><i class="cm-tri" style="left:72%"></i></span><b class="cm-score">72점</b></li><li data-cm-a="1" style="--i:4"><span class="cm-dl">논증 구조화</span><span class="cm-track"><i class="cm-box" style="left:47%;width:21%"></i><i class="cm-tick" style="left:60%"></i><i class="cm-tri" style="left:81%"></i></span><b class="cm-score">81점</b></li><li data-cm-a="1" style="--i:5"><span class="cm-dl">실행가능성</span><span class="cm-track"><i class="cm-box" style="left:52%;width:16%"></i><i class="cm-tick" style="left:62%"></i><i class="cm-tri" style="left:86%"></i></span><b class="cm-score">86점</b></li><li data-cm-a="1" style="--i:6"><span class="cm-dl">통합적 추론</span><span class="cm-track"><i class="cm-box" style="left:46%;width:20%"></i><i class="cm-tick" style="left:58%"></i><i class="cm-tri" style="left:77%"></i></span><b class="cm-score">77점</b></li></ul><p class="cm-dax"><span>0</span><span>100</span></p></div>
+                        <div class="cm-card"><p class="cm-ct">지표 히트맵<span class="ap-lg is-s cm-hlg"><i style="background:#fff;border:1px solid #d6d7dd"></i>0~25<i style="background:#e8e9ee"></i>26~50<i style="background:#d6d8e0"></i>51~65<i style="background:#9a9db0"></i>66~75<i style="background:#454656"></i>76~100</span></p><div class="cm-hm"><div class="cm-hr "><span class="cm-hn">평균</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:0">61</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:0">62</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:1">61</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:1">60</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:2">58</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:2">62</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:3">65</span><span class="cm-hc is-avg" data-cm-a="1" style="--i:3">60</span></div><div class="cm-hr is-sel"><span class="cm-hn">1. 테스트<br>마케터A</span><span class="cm-hc l4" data-cm-a="1" style="--i:2">81</span><span class="cm-hc l4" data-cm-a="1" style="--i:2">84</span><span class="cm-hc l4" data-cm-a="1" style="--i:3">79</span><span class="cm-hc l4" data-cm-a="1" style="--i:3">88</span><span class="cm-hc l3" data-cm-a="1" style="--i:4">72</span><span class="cm-hc l4" data-cm-a="1" style="--i:4">81</span><span class="cm-hc l4" data-cm-a="1" style="--i:5">86</span><span class="cm-hc l4" data-cm-a="1" style="--i:5">77</span></div><div class="cm-hr "><span class="cm-hn">2. 테스트<br>마케터B</span><span class="cm-hc l2" data-cm-a="1" style="--i:4">60</span><span class="cm-hc l2" data-cm-a="1" style="--i:4">62</span><span class="cm-hc l2" data-cm-a="1" style="--i:5">58</span><span class="cm-hc l2" data-cm-a="1" style="--i:5">55</span><span class="cm-hc l3" data-cm-a="1" style="--i:6">66</span><span class="cm-hc l2" data-cm-a="1" style="--i:6">60</span><span class="cm-hc l2" data-cm-a="1" style="--i:7">57</span><span class="cm-hc l2" data-cm-a="1" style="--i:7">63</span></div><div class="cm-hr "><span class="cm-hn">3. 테스트<br>마케터C</span><span class="cm-hc l1" data-cm-a="1" style="--i:6">42</span><span class="cm-hc l1" data-cm-a="1" style="--i:6">41</span><span class="cm-hc l1" data-cm-a="1" style="--i:7">47</span><span class="cm-hc l1" data-cm-a="1" style="--i:7">38</span><span class="cm-hc l1" data-cm-a="1" style="--i:8">35</span><span class="cm-hc l1" data-cm-a="1" style="--i:8">44</span><span class="cm-hc l2" data-cm-a="1" style="--i:9">52</span><span class="cm-hc l1" data-cm-a="1" style="--i:9">40</span></div><div class="cm-hr is-ax"><span class="cm-hn"></span><span class="cm-hx">총점</span><span class="cm-hx">전제 인식</span><span class="cm-hx">문제 구조화</span><span class="cm-hx">의사결정</span><span class="cm-hx">자기검증</span><span class="cm-hx">논증 구조화</span><span class="cm-hx">실행가능성</span><span class="cm-hx">통합적 추론</span></div></div></div>
+                      </div>
+                      <div class="cm-r3">
+                        <div class="cm-card"><p class="cm-ct">역량 레이더</p><p class="ap-card-s">최대 3명과 태스크 평균(점선)을 겹쳐 봅니다. 이름을 눌러 고르세요.</p><svg class="cm-radar" viewBox="0 0 300 250" aria-hidden="true"><polygon points="150.0,105.6 162.8,111.8 166.0,125.6 157.1,136.8 142.9,136.8 134.0,125.6 137.2,111.8" class="cm-ring"/><polygon points="150.0,89.2 175.6,101.5 182.0,129.3 164.2,151.6 135.8,151.6 118.0,129.3 124.4,101.5" class="cm-ring"/><polygon points="150.0,72.8 188.5,91.3 198.0,132.9 171.3,166.3 128.7,166.3 102.0,132.9 111.5,91.3" class="cm-ring"/><polygon points="150.0,56.4 201.3,81.1 214.0,136.6 178.5,181.1 121.5,181.1 86.0,136.6 98.7,81.1" class="cm-ring"/><polygon points="150.0,40.0 214.1,70.9 229.9,140.2 185.6,195.9 114.4,195.9 70.1,140.2 85.9,70.9" class="cm-ring"/><line x1="150" y1="122" x2="150.0" y2="40.0" class="cm-axis"/><line x1="150" y1="122" x2="214.1" y2="70.9" class="cm-axis"/><line x1="150" y1="122" x2="229.9" y2="140.2" class="cm-axis"/><line x1="150" y1="122" x2="185.6" y2="195.9" class="cm-axis"/><line x1="150" y1="122" x2="114.4" y2="195.9" class="cm-axis"/><line x1="150" y1="122" x2="70.1" y2="140.2" class="cm-axis"/><line x1="150" y1="122" x2="85.9" y2="70.9" class="cm-axis"/>
+<polygon class="cm-ser is-c" points="150.0,88.4 180.1,98.0 180.4,128.9 162.5,147.9 134.3,154.5 108.4,131.5 124.4,101.5" data-cm-c/>
+<polygon class="cm-ser is-avg" points="150.0,71.2 189.1,90.8 198.0,132.9 170.6,164.9 127.9,167.8 98.0,133.9 111.5,91.3"/>
+<polygon class="cm-ser is-b" points="150.0,71.2 187.2,92.3 194.0,132.0 173.5,170.8 128.7,166.3 104.4,132.4 109.6,89.8" data-cm-ser/>
+<polygon class="cm-ser is-a" points="150.0,53.1 200.6,81.6 220.4,138.1 175.6,175.2 121.2,181.8 81.2,137.7 100.6,82.6" data-cm-ser/><circle cx="150.0" cy="53.1" r="3" class="cm-rdot"/><circle cx="200.6" cy="81.6" r="3" class="cm-rdot"/><circle cx="220.4" cy="138.1" r="3" class="cm-rdot"/><circle cx="175.6" cy="175.2" r="3" class="cm-rdot"/><circle cx="121.2" cy="181.8" r="3" class="cm-rdot"/><circle cx="81.2" cy="137.7" r="3" class="cm-rdot"/><circle cx="100.6" cy="82.6" r="3" class="cm-rdot"/><text x="150.0" y="15.0" text-anchor="middle" class="cm-rv">84점</text><text x="150.0" y="27.0" text-anchor="middle" class="cm-rn">전제 인식</text><text x="232.9" y="54.9" text-anchor="start" class="cm-rv">79점</text><text x="232.9" y="66.9" text-anchor="start" class="cm-rn">문제 구조화</text><text x="253.3" y="144.6" text-anchor="start" class="cm-rv">88점</text><text x="253.3" y="156.6" text-anchor="start" class="cm-rn">의사결정</text><text x="196.0" y="216.5" text-anchor="start" class="cm-rv">72점</text><text x="196.0" y="228.5" text-anchor="start" class="cm-rn">자기검증</text><text x="104.0" y="216.5" text-anchor="end" class="cm-rv">81점</text><text x="104.0" y="228.5" text-anchor="end" class="cm-rn">논증 구조화</text><text x="46.7" y="144.6" text-anchor="end" class="cm-rv">86점</text><text x="46.7" y="156.6" text-anchor="end" class="cm-rn">실행가능성</text><text x="67.1" y="54.9" text-anchor="end" class="cm-rv">77점</text><text x="67.1" y="66.9" text-anchor="end" class="cm-rn">통합적 추론</text></svg><div class="cm-rleg"><span class="is-on"><i style="background:#5b36d4"></i>테스트 마케터A</span><span class="is-on"><i style="background:#4a4b57"></i>테스트 마케터B</span><span class="cm-rc" data-cm-legc><i style="background:#a4a8b3"></i>테스트 마케터C</span><span class="is-on is-dash"><i></i>태스크 평균</span></div></div>
+                        <div class="cm-card"><p class="cm-ct">두 지표 산점도</p><p class="ap-card-s">가로·세로 지표를 골라 지원자를 네 구역으로 나눠 봅니다. 점선 = 각 지표의 평균.</p><svg class="cm-scat" viewBox="0 0 430 355" aria-hidden="true"><rect x="265.8" y="10.0" width="148.2" height="107.1" class="cm-quad"/><text x="26" y="319.0" text-anchor="end" class="cm-ax">0</text><text x="34.0" y="332.0" text-anchor="middle" class="cm-ax">0</text><text x="26" y="242.5" text-anchor="end" class="cm-ax">25</text><text x="129.0" y="332.0" text-anchor="middle" class="cm-ax">25</text><text x="26" y="166.0" text-anchor="end" class="cm-ax">50</text><text x="224.0" y="332.0" text-anchor="middle" class="cm-ax">50</text><text x="26" y="89.5" text-anchor="end" class="cm-ax">75</text><text x="319.0" y="332.0" text-anchor="middle" class="cm-ax">75</text><text x="26" y="13.0" text-anchor="end" class="cm-ax">100</text><text x="414.0" y="332.0" text-anchor="middle" class="cm-ax">100</text><line x1="265.8" x2="265.8" y1="10.0" y2="316.0" class="cm-avgline"/><line x1="34" x2="414.0" y1="117.1" y2="117.1" class="cm-avgline"/><text x="40" y="23.0" class="cm-ax is-q">세로만 평균 이상</text><text x="408.0" y="23.0" text-anchor="end" class="cm-ax is-q">둘 다 평균 이상</text><text x="40" y="310.0" class="cm-ax is-q">둘 다 평균 미만</text><text x="408.0" y="310.0" text-anchor="end" class="cm-ax is-q">가로만 평균 이상</text><g data-cm-a="3" style="--i:0"><circle cx="254.4" cy="141.6" r="3.5" class="cm-sp"/><text x="261.4" y="144.6" class="cm-ax is-n">테스트 마케터B</text></g><g data-cm-a="3" style="--i:1"><circle cx="212.6" cy="156.9" r="3.5" class="cm-sp"/><text x="219.6" y="159.9" class="cm-ax is-n">테스트 마케터C</text></g><g data-cm-a="3" data-cm-pop style="--i:2"><circle cx="334.2" cy="52.8" r="6" class="cm-sp is-a"/><text x="334.2" y="74.8" text-anchor="middle" class="cm-spl">테스트 마케터A</text></g></svg><p class="cm-sel"><span>가로</span><b>문제 구조화</b><span>세로</span><b>실행가능성</b></p></div>
+                      </div>
+                      <div class="cm-card cm-more">자세히 보기 — 강점·약점·지표별 해설<svg class="ico"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-right"></use></svg></div>
+                    </div>
+                    <span class="cm-cursor" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M131 112C131 74 156 56 184 66C192 69 198 74 205 80L424 262C450 284 458 308 440 326C430 336 418 340 404 340L322 340C300 340 284 348 270 366L207 444C189 466 164 462 150 444C140 431 138 418 137 402Z" fill="#111" stroke="#fff" stroke-width="30" stroke-linejoin="round"/></svg></span>
+                  </div>
+                </div>
+</div></div>
+              </figure>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- //.sec-stack -->
+
+      <!-- ============ BENEFIT : 활용 이점 ============ -->
+      <section class="sec-benefit" id="benefit">
+        <div class="inner benefit-wrap">
+          <div class="benefit-head" data-reveal>
+            <h2 class="benefit-tit">평가 방식을 바꾸면, 채용 의사결정이 달라집니다.</h2>
+          </div>
+          <ul class="benefit-list" data-reveal="fade">
+            <li class="benefit-card is-img" style="--n:1">
+              <svg class="bc-art" viewBox="0 0 260 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebe9ff"/><stop offset="1" stop-color="#bdbcfb"/></linearGradient>
+                  <linearGradient id="lgSel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b47f5"/><stop offset="1" stop-color="#9a97ff" stop-opacity=".25"/></linearGradient>
+                  <filter id="lgSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#2b2a8c" flood-opacity=".16"/></filter>
+                </defs>
+                <rect width="260" height="340" fill="url(#lgBg)"/>
+                <rect x="14" y="40" width="150" height="160" rx="18" fill="#fff" fill-opacity=".5" filter="url(#lgSh)"/>
+                <circle cx="32" cy="60" r="6" fill="#cdccfc"/><rect x="46" y="57" width="70" height="6" rx="3" fill="#d8d7fd"/>
+                <rect x="24" y="76" width="132" height="26" rx="8" fill="url(#lgSel)"/>
+                <text x="36" y="93" font-size="9" font-weight="700" fill="#fff" font-family="Pretendard, sans-serif">루브릭 채점</text>
+                <circle cx="32" cy="124" r="6" fill="#cdccfc"/><rect x="46" y="121" width="60" height="6" rx="3" fill="#d8d7fd"/>
+                <circle cx="32" cy="148" r="6" fill="#cdccfc"/><rect x="46" y="145" width="76" height="6" rx="3" fill="#d8d7fd"/>
+                <circle cx="32" cy="172" r="6" fill="#cdccfc"/><rect x="46" y="169" width="52" height="6" rx="3" fill="#d8d7fd"/>
+                <rect x="50" y="118" width="226" height="260" rx="22" fill="#fff" fill-opacity=".86" filter="url(#lgSh)"/>
+                <rect x="66" y="136" width="20" height="20" rx="6" fill="#e2e1ff"/>
+                <text x="76" y="150.5" text-anchor="middle" font-size="11" font-weight="800" fill="#4b47f5" font-family="Pretendard, sans-serif">✓</text>
+                <text x="94" y="151" font-size="13" font-weight="800" fill="#1e1c4f" font-family="Pretendard, sans-serif">채점 근거</text>
+                <rect x="66" y="166" width="170" height="26" rx="9" fill="#e5e4ff"/>
+                <text x="78" y="183" font-size="9" fill="#9391d6" font-family="Pretendard, sans-serif">일관된 루브릭 기준을 적용했어요</text>
+                <line x1="50" y1="212" x2="260" y2="212" stroke="#e6e5fd"/>
+                <rect x="66" y="228" width="20" height="20" rx="6" fill="#e2e1ff"/>
+                <text x="76" y="242" text-anchor="middle" font-size="9" font-weight="800" fill="#4b47f5" font-family="Pretendard, sans-serif">±</text>
+                <text x="94" y="243" font-size="13" font-weight="800" fill="#1e1c4f" font-family="Pretendard, sans-serif">면접관 간 편차</text>
+                <rect x="66" y="258" width="170" height="14" rx="7" fill="#e5e4ff"/>
+                <rect x="66" y="278" width="170" height="14" rx="7" fill="#e5e4ff"/>
+                <rect x="104" y="62" width="150" height="48" rx="24" fill="#1a1860" filter="url(#lgSh)"/>
+                <text x="179" y="93" text-anchor="middle" font-size="18" font-weight="800" font-family="Pretendard, sans-serif"><tspan fill="#a5a2ff">주관</tspan><tspan fill="#bdbbff"> → </tspan><tspan fill="#fff">근거</tspan></text>
+              </svg>
+            </li>
+            <li class="benefit-card benefit-item is-s1" style="--n:2">
+              <p class="benefit-fig"><b class="num" data-count="7">7</b><small>개 지표</small></p>
+              <h3 class="benefit-item-tit">채용 의사결정 객관성 향상</h3>
+              <ul class="benefit-points">
+                <li>루브릭 기반 일관된 채점 근거</li>
+                <li>근거 기반 핵심 역량 파악</li>
+                <li>면접관 간 평가 편차 최소화</li>
+              </ul>
+            </li>
+            <li class="benefit-card benefit-item is-s2" style="--n:3">
+              <p class="benefit-fig"><b class="num" data-count="40">40</b><small>% 이상 단축</small></p>
+              <h3 class="benefit-item-tit">면접 운영 효율 극대화</h3>
+              <ul class="benefit-points">
+                <li>직무 미적합 지원자 사전 스크리닝</li>
+                <li>후보자당 면접 준비 시간 40% 이상 단축</li>
+                <li>핵심 타깃 인재 대상의 면접 집중도 극대화</li>
+              </ul>
+            </li>
+<li class="benefit-card benefit-item is-s3" style="--n:4">
+              <p class="benefit-fig"><b class="num" data-count="1">1</b><small>개의 기준</small></p>
+              <h3 class="benefit-item-tit">조직 역량 데이터 축적</h3>
+              <ul class="benefit-points">
+                <li>사내 역량 벤치마크 구축</li>
+                <li>직무·직급·부서별 역량 패턴 분석</li>
+                <li>채용 평가와 수습·재직 평가를 하나의 기준으로 연결</li>
+              </ul>
+            </li>
+            <li class="benefit-card benefit-cta" style="--n:5">
+              <p class="bc-cta-tit">AQbar와 함께 더 빠르게,<br>더 정확하게, 더 공정하게<br>선별합니다.</p>
+              <a href="#contact" class="btn btn-dark">샘플 리포트 요청하기<svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-arrow-circle"></use></svg></a>
+            </li>
+          </ul>
+          </div><!-- //.inner -->
+      </section><!-- //.sec-benefit -->
+
+      <!-- ============ STANDARD : One Standard ============ -->
+      <section class="sec-standard" id="standard">
+        <div class="inner">
+          <div class="std-stage" data-std-stage>
+            <div class="std-pin">
+            <div class="std-head">
+            <h2 class="eng-tit is-dark" data-reveal="lines">One<br><span class="hl">Standard</span>.</h2>
+            <p class="standard-desc" data-reveal>채용 평가부터 조직 진단, 지속적인 역량 트래킹까지.<br>동일한 7개 역량 지표로 개인과 조직의 성장을 확인합니다.</p>
+          </div>
+            <ol class="std-cells">
+<li class="std-cell" data-reveal><p class="std-no">채용 평가</p><h3 class="std-tit">가능성을 발견하고,</h3><p class="std-txt">서류와 면접 사이, 지원자의 실제 문제해결 능력 및 실무 역량을 확인합니다.</p><span class="std-ic"><svg class="std-art std-art-job" viewBox="-0.5 -0.5 16 16" aria-hidden="true"><path pathLength="1" class="sa-acc-s sa-ln sa-ln1" d="M7.5 6.746125h3.76925"/><path pathLength="1" class="sa-acc-s sa-ln sa-ln2" d="M7.5 3.73075h3.76925"/><path pathLength="1" d="M4.484625 9.7615625V1.1676875c0-.2498125.2025-.4523125.4523125-.4523125h8.895375c.2498125 0 .4523125.2025.4523125.4523125v10.1015625c0 1.6653125-1.3500625 3.015375-3.015375 3.015375h0"/><path pathLength="1" class="sa-flap" d="M2.2230625 9.7615625h5.5785c.2498125 0 .454625.201125.47475.450125.0925625 1.144.5664375 4.0729375 2.9929375 4.0729375H2.9769375c-1.249 0-2.2615625-1.0125-2.2615625-2.2615625v-.7538125c0-.8326875.675-1.5076875 1.5076875-1.5076875Z"/></svg></span></li>
+<li class="std-cell" data-reveal><p class="std-no">조직 진단</p><h3 class="std-tit">조직을 이해하고,</h3><p class="std-txt">구성원의 역량을 부서·직급별로 진단하고, 교육 전후 변화를 숫자로 확인합니다.</p><span class="std-ic"><svg class="std-art std-art-org" viewBox="-0.5 -0.5 16 16" aria-hidden="true"><path class="sa-static" d="M.619125 12.817v-.6255c0-2.4183125 1.960437-4.37875 4.37875-4.37875h0c2.4183125 0 4.37875 1.960437 4.37875 4.37875v.6255"/><path class="sa-static" d="M4.997875 7.81275C6.37975 7.81275 7.5 6.6925 7.5 5.310625c0-1.381875-1.12025-2.502125-2.502125-2.502125-1.381875 0-2.502125 1.12025-2.502125 2.502125 0 1.381875 1.12025 2.502125 2.502125 2.502125Z"/><path pathLength="1" class="sa-acc-s sa-org-head" d="M11.2531875 5.9361875c1.0364375 0 1.876625-.8401875 1.876625-1.876625s-.8401875-1.8765625-1.876625-1.8765625-1.8765625.8401875-1.8765625 1.8765625.840125 1.876625 1.8765625 1.876625Z"/><path pathLength="1" class="sa-acc-s sa-org-body" d="M8.1255 9.0638125h0c0-1.7273125 1.400375-3.127625 3.1276875-3.127625h0c1.727375 0 3.1276875 1.4003125 3.1276875 3.127625v.3128125"/></svg></span></li>
+<li class="std-cell" data-reveal><p class="std-no">역량 트래킹</p><h3 class="std-tit">성장을 이끌어나갑니다.</h3><p class="std-txt">조직에는 전체의 지형도를, 개인에게는 성장의 방향을 제시합니다.</p><span class="std-ic"><svg class="std-art std-art-grow" viewBox="-0.5 -0.5 16 16" aria-hidden="true"><path class="sa-static" d="M14.22 14.22H.78V.78"/><path pathLength="1" class="sa-acc-s sa-arrow" d="M.78 11.28 7.5 4.98 10.02 7.5l3.78-3.78"/></svg></span></li>
+          </ol>
+            </div>
+          </div>
+          
+        </div>
+      </section><!-- //.sec-standard -->
+
+      <!-- ============ TRIAL : 무료 체험 배너 ============ -->
+      <!-- ============ TRIAL : 무료 체험 (세로 띠 + 둥근 아치 / 아래 가운데 정렬 문구 + 버튼) ============ -->
+      <!-- 세로 띠 7개 : 스크롤 진행도에 따라 가운데부터 바깥으로 차례로 솟음 → 로고 확대 → 아바타가 로고에서 날아와 자리 잡음 (ui.js initTrial) -->
+      <section class="sec-trial">
+        <div class="trial-sticky">
+        <div class="inner trial-body" data-trial-body>
+          <!-- 배경 모션 : 3D 로 회전하는 얇은 궤도 링 (CSS only) -->
+          <div class="trial-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h2 class="trial-tit" data-flip>비용 부담 없이,<br><span class="trial-mark">테스트 계정</span>을 신청하세요</h2>
+          <p class="trial-desc" data-flip-after>우리 조직과 직무에 맞는 평가 방식인지 직접 확인해 보세요.</p>
+          <a href="#contact" class="trial-cta" data-flip-after><span class="trial-cta-txt">Free Trial 신청하기</span><span class="trial-cta-ico"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-arrow-right"></use></svg></span></a>
+        </div>
+        </div><!-- //.trial-sticky -->
+      </section><!-- //.sec-trial -->
+
+      <!-- ============ FAQ ============ -->
+      <section class="sec-faq" id="faq">
+        <div class="faq-panel">
+        <div class="inner faq-inner">
+          <div class="faq-side">
+            <p class="faq-eyebrow">Service Guide</p>
+            <h2 class="faq-tit" data-reveal="lines"><img class="faq-logo" src="assets/images/common/logo_aqbar.svg" alt="AQbar"> FAQ</h2>
+            <p class="faq-desc">도입 전, 궁금한 사항을 확인해보세요.</p>
+            <a href="#contact" class="faq-cta"><i></i>도입 상담 신청</a>
+          </div>
+
+          <div class="faq-main">
+          <ul class="acc-list" data-acc>
+            <li class="acc-item" data-acc-item data-cat="diff">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">기존 인성·적성검사와 무엇이 다른가요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>기존 검사는 정해진 문항에 답하는 방식이라 실제 직무 역량을 측정하기 어렵습니다. AQbar는 지원자가 AI와 협업하며 직무 과제를 수행하는 ‘과정’ 전체를 분석합니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="diff">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">모두가 AI와 함께 문제를 풀면 변별력이 있나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>같은 AI를 써도, 문제를 풀어가는 방식은 천차만별입니다. 무엇을 묻고, 어떻게 검증하고, 어떤 판단을 내리는지, 그 사고 과정을 7개 지표로 측정합니다.</p></div></div>
+            </li>
+            <li class="acc-item is-open" data-acc-item data-cat="method">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="true">채용 평가와 조직 진단은 무엇이 다른가요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>측정 지표와 분석 방식은 완전히 동일한 7개 지표를 씁니다. 다른 것은 리포트의 단위입니다. 채용은 개인을 비교하기 위한 것이고, 조직 진단은 부서·직급별 분포를 보기 위한 것입니다. 같은 기준을 쓰기 때문에 신규 입사자와 기존 구성원을 나란히 비교하실 수 있습니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="method">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">모든 직군을 평가할 수 있나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>AQbar는 전략, 기획, 마케팅, 사업개발, PM/PO 등 정량 기준이 부재한 직군의 실무에서의 판단 능력을 측정할 수 있습니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="user">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">참여자는 어떤 경험을 하게 되나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>실제 직무와 유사한 과제를 AI와 함께 해결하는 방식으로 진행되며, 평균 소요 시간은 60분입니다. 채용 과정에서는 지원자가 과제를 수행하며 해당 직무가 실제로 다루는 문제의 구조와 맥락을 미리 경험할 수 있고, AI를 업무 도구로 적극 활용하는 회사라면 회사의 일하는 방식을 자연스럽게 접하며 조직 문화에 대한 구체적인 인상을 형성할 수 있습니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="adopt">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">도입까지 얼마나 걸리나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>과제 설계·Free Trial부터 첫 리포트까지 평균 1~2주 내에 시작하실 수 있습니다. 조직 상황에 맞춰 규모와 일정을 함께 협의해 드립니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="price">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">가격은 어떻게 책정되나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>연간 채용·조직 규모에 따라 맞춤 견적을 제공합니다. 문의하기를 통해 상세 견적을 받아보실 수 있습니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="price">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">무료로 먼저 체험해 볼 수 있나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>네, Free Trial로 비용 부담 없이 효과를 먼저 확인하실 수 있습니다. 신청 후 영업일 기준 24시간 이내에 담당자가 연락드려 안내해드립니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="adopt">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">도입 후 기대 효과가 없으면 어떻게 되나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>Free Trial 기간 중 기대 효과가 검증되지 않으면 정식 계약 없이 종료하실 수 있습니다.</p></div></div>
+            </li>
+            <li class="acc-item" data-acc-item data-cat="security">
+              <button type="button" class="acc-btn" data-acc-btn aria-expanded="false">데이터는 어떻게 보관·관리되나요?<svg class="ico ico-plus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-plus"></use></svg><svg class="ico ico-minus" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-minus"></use></svg></button>
+              <div class="acc-panel"><div class="acc-panel-inner"><p>모든 데이터는 보안 인증 서버에 암호화되어 보관되며, 보존 기간 만료 시 복구 불가능한 방식으로 자동 파기됩니다. 수집 항목·보관 기간·파기 절차를 사전에 안내해 드립니다.</p></div></div>
+            </li>
+          </ul>
+          <!-- data-faq-more : '전체'에서 앞 5개만 노출, 버튼으로 나머지 펼치기 (ui.js initFaqTab) -->
+          <div class="faq-more-wrap">
+            <button type="button" class="faq-more" data-faq-more aria-expanded="false"><span>더 많은 FAQ 확인하기</span><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-chevron-down"></use></svg></button>
+          </div>
+          </div><!-- //.faq-main -->
+        </div><!-- //.inner -->
+        </div><!-- //.faq-panel -->
+      </section><!-- //.sec-faq -->
+
+      <!-- ============ CONTACT : 문의 폼 ============ -->
+      <section class="sec-contact" id="contact">
+        <div class="inner contact-inner">
+          <!-- 왼쪽 : 메시지 + 신청 후 진행 과정 -->
+          <div class="contact-side">
+            <p class="contact-eyebrow txt-grad">Beyond the Answer</p>
+            <h2 class="contact-tit txt-title" data-reveal="lines">지금, 일하는 <span class="txt-grad">과정</span>을 평가해보세요.</h2>
+
+            <ol class="contact-steps" data-reveal>
+              <li><span class="step-num">01</span><div><strong>상담 신청</strong><p>남겨주신 정보로 담당자가 1영업일 내 연락드려요.</p></div></li>
+              <li><span class="step-num">02</span><div><strong>샘플 리포트 확인</strong><p>직무에 맞춘 평가 과제와 리포트 예시를 보여드려요.</p></div></li>
+              <li><span class="step-num">03</span><div><strong>Free Trial 진행</strong><p>실제 지원자·구성원으로 직접 평가해보세요.</p></div></li>
+            </ol>
+          </div>
+
+          <!-- 오른쪽 : 신청 폼 -->
+          <!-- TODO : 전송 기능은 개발 연동 필요 (현재 퍼블 단계라 제출을 막아둠) -->
+          <form class="contact-form" data-contact-form data-reveal novalidate>
+            <div class="frm-field">
+              <p class="frm-label">관심 항목 <small>복수 선택 가능</small></p>
+              <div class="frm-chips" role="group" aria-label="관심 항목 (복수 선택 가능)">
+                <button type="button" class="frm-chip is-active" data-chip data-chip-key="trial" aria-pressed="true">Free Trial</button>
+                <button type="button" class="frm-chip" data-chip data-chip-key="hire" aria-pressed="false">채용 평가</button>
+                <button type="button" class="frm-chip" data-chip data-chip-key="org" aria-pressed="false">조직 진단</button>
+                <button type="button" class="frm-chip" data-chip data-chip-key="sample" aria-pressed="false">샘플 리포트</button>
+              </div>
+            </div>
+            <div class="frm-grid">
+              <label class="frm-field"><span class="frm-label">담당자 이름 <em>*</em></span><input type="text" class="frm-input" name="name" placeholder="홍길동" autocomplete="name" required></label>
+              <label class="frm-field"><span class="frm-label">회사명 <em>*</em></span><input type="text" class="frm-input" name="company" placeholder="회사명을 입력하세요" autocomplete="organization" required></label>
+              <label class="frm-field"><span class="frm-label">회사 이메일 <em>*</em></span><input type="email" class="frm-input" name="email" placeholder="name@company.com" autocomplete="email" required></label>
+              <label class="frm-field"><span class="frm-label">연락처</span><input type="tel" class="frm-input" name="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+            </div>
+            <label class="frm-field"><span class="frm-label">문의 내용</span><textarea class="frm-input frm-textarea" name="message" rows="3" placeholder="문의 내용을 입력하세요"></textarea></label>
+
+            <!-- TODO : 개인정보 수집·이용 문구(보관 기간 등) 법무 확인 필요 -->
+            <div class="frm-agree">
+              <label class="frm-check"><input type="checkbox" name="agree" required><span class="frm-box"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-check"></use></svg></span><span>개인정보 수집·이용에 동의합니다. <em>(필수)</em></span></label>
+              <p class="frm-agree-txt">수집 항목 : 이름, 회사명, 이메일, 연락처 · 목적 : 도입 상담 및 안내 · 보관 기간 : 상담 종료 후 1년</p>
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-primary contact-submit" data-submit-label>무료 체험 신청하기</button>
+            <p class="contact-msg" data-form-msg role="status" aria-live="polite"></p>
+          </form>
+
+            <p class="contact-mail"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-help"></use></svg>바로 문의하고 싶다면 <a href="mailto:info@aqbar.ai">info@aqbar.ai</a></p>
+        </div><!-- //.inner -->
+      </section><!-- //.sec-contact -->
+
     </main>
+
+    <!-- s: footer -->
+    <footer id="footer">
+  <div class="footer-box">
+    <div class="fb-left">
+      <nav class="fb-nav" aria-label="푸터 메뉴">
+        <a href="#process">평가 과정</a>
+        <a href="#report">AQbar 리포트</a>
+        <a href="#standard">One Standard</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="fb-mark"><img src="assets/images/common/logo_aqbar_white.svg" alt="AQbar"></p>
+    </div>
+    <div class="fb-right">
+      <p class="fb-tit">AI 시대, 인재를 바라보는<br>새로운 기준을 만듭니다.</p>
+      <a href="#contact" class="fb-link">샘플 리포트 · Free Trial 신청하기<span class="fb-arr"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-arrow-up-right"></use></svg></span></a>
+      <div class="fb-info">
+        <p>주식회사 에이큐바<span class="bar">|</span>대표 전혜선<span class="bar">|</span>사업자등록번호 527-87-03935</p>
+        <p>경기도 성남시 수정구 금토로 52, E동 5층 (경기스타트업브릿지)</p>
+        <p><a href="mailto:info@aqbar.ai">info@aqbar.ai</a></p>
+        <p>&copy; 2026 AQbar. All Rights Reserved.</p>
+      </div>
+      <ul class="fb-policy">
+        <li><a href="#"><strong>개인정보 처리방침</strong></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+    <!-- e: footer -->
+
+    <a href="#" class="btn-top" data-top aria-label="맨 위로"><svg class="ico" aria-hidden="true"><use href="assets/images/icon/ico_sprite.svg#ico-arrow-up"></use></svg></a>
   </div><!-- //#wrap -->
+
+  <!-- s: script -->
+  <script src="assets/js/lib/gsap.min.js"></script>
+  <script src="assets/js/lib/ScrollTrigger.min.js"></script>
+  <script src="assets/js/common.js?v=20261202a"></script>
+  <script src="assets/js/ui.js?v=20261204g"></script>
+  <script src="assets/js/section-transition.js?v=20261204b"></script>
+  <!-- e: script -->
 </body>
 </html>
