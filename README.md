@@ -34,7 +34,7 @@
 │   │   └── icon/               아이콘 묶음 (ico_sprite.svg)
 │   ├── aqbar-logo*.svg         v4 로고 (개인정보 처리방침 페이지용)
 │   ├── aqbar-symbol.svg        v4 심볼
-│   └── og-main.png             카카오톡·링크 공유 미리보기 (1200×630)
+│   └── og-main.png             카카오톡·링크 공유 미리보기 (2400×1260, 1200×630 의 2배 고화질)
 │
 ├── privacy/index.html          개인정보 처리방침 v1.3 (2026-12-04 시행)
 ├── privacy/v1-2/index.html     이전 버전 보관본 (v1.2, 검색 제외)
