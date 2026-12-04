@@ -41,7 +41,7 @@
 ├── hiring/, diagnosis/         옛 주소 → 첫 화면으로 자동 이동
 ├── fonts/                      v4 글꼴 (개인정보 처리방침 페이지용)
 │
-├── contact-config.js           문의 폼 전송 주소 (Google Apps Script)
+├── contact-config.js           문의 폼 전송 주소 (Google Apps Script, v4 와 같은 주소)
 ├── google-apps-script/         문의 접수 서버 코드 백업본 (여기서 고쳐도 반영 안 됨)
 │
 ├── favicon.ico / favicon.svg / favicon-32.png / apple-touch-icon.png
@@ -62,12 +62,13 @@
 
 ## 남은 일 (전환 전 필수)
 
-- [ ] **문의 폼 전송 연동** — 시안은 화면 동작만 있고 전송은 막혀 있음
-  - 새 항목(연락처, 문의 내용, 개인정보 동의)이 생겨서 Google Apps Script 도 수정·재배포 필요
+- [x] **문의 폼 전송 연동** — `assets/js/ui.js` 의 `initContactForm` 에서 전송 (v4 와 같은 Apps Script 주소)
+- [ ] **Google Apps Script 새 버전 재배포** — `google-apps-script/contact-handler.gs` 를 콘솔에 붙여넣고
+  배포 관리 → 연필 → 새 버전 (**'새 배포' 를 누르면 주소가 바뀌니 주의**)
 - [ ] **개인정보 수집·이용 동의 문구 확인** — "보관 기간: 상담 종료 후 1년" 이 처리방침 v1.2 와 맞는지
 - [ ] 서비스 영상 섹션 포함 여부 결정 (v4 에는 있고 시안에는 없음)
 - [ ] 쓰지 않는 파일 정리 (`logo_symbol.svg`) — 시안 제작 측 확인 후
-- [ ] 문의 접수 시 Google Analytics `generate_lead` 이벤트 기록 (v4 와 동일하게)
+- [x] 문의 접수 시 Google Analytics `generate_lead` 이벤트 기록 (v4 와 동일)
 - [ ] PC·모바일 화면 최종 확인
 
 ---
@@ -95,3 +96,21 @@ python3 -m http.server 8000
 6. 문의 폼에 이름 "테스트"로 한 번 제출해서 스프레드시트·알림 메일 확인
 
 문제가 생기면 3~4번을 반대로 해서 v4 로 되돌립니다.
+
+---
+
+## 문의 폼이 동작하는 구조
+
+```
+방문자가 관심 항목·이름·회사명·이메일(필수)·연락처·문의 내용 입력 + 개인정보 동의 → [신청하기]
+      ↓
+assets/js/ui.js (initContactForm) ← 입력 확인 후 전송
+      ↓
+contact-config.js 의 Google Apps Script 주소로 POST
+      ↓
+스프레드시트 '문의' 시트에 한 줄 기록 (A~F: 기존 칸, G: 연락처, H: 문의 내용) + 알림 메일
+```
+
+- 관심 항목은 화면에 보이는 이름 그대로 기록됩니다 (`Free Trial, 채용 평가` 등)
+- 접수되면 Google Analytics 에 `generate_lead` 이벤트가 기록됩니다
+- 테스트로 제출하면 실제 시트에 쌓이고 메일도 갑니다. **이름 칸에 "테스트"** 라고 적어 주세요
