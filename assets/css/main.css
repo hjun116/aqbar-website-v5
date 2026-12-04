@@ -3654,13 +3654,14 @@ body:has(#header.is-hidden) .problem-sticky { --hh: 0px; }
 .fb-policy strong { font-weight: 700; color: #fff; }
 @media (max-width: 900px) { #footer { padding: 12px; } .footer-box { grid-template-columns: 1fr; gap: 36px; padding: 28px 24px; min-height: 0; } .fb-mark img { height: 56px; } }
 .fb-info .fi-biz, .fb-info .fi-nw { white-space: nowrap; }  /* 사업자등록번호 · (제2판교테크노밸리 경기스타트업브릿지) 가 중간에서 끊기지 않게 */
-/* 모바일 : 메뉴 4개를 한 줄에 / 사업자등록번호는 다음 줄로 */
+/* 모바일 : 메뉴 4개를 한 줄에 / 회사 정보 첫 줄을 한 줄에 */
 @media (max-width: 600px) {
   .fb-nav { flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
   .fb-nav a { font-size: 14px; white-space: nowrap; }
-  .fb-info { font-size: 13px; letter-spacing: -0.03em; }
-  .fb-info .fi-bar-biz { display: none; }
-  .fb-info .fi-biz { display: block; }
+  .fb-info { font-size: min(13px, calc((100vw - 104px) / 24)); letter-spacing: -0.03em; }
+  /* 회사명 | 대표 | 사업자등록번호 : 한 줄 유지. 화면 폭이 좁으면 회사 정보 글자를 같이 조금 줄임 (430px 폰 13px, 390px 폰 약 12px, 360px 폰 약 10.7px) */
+  .fb-info .fi-line1 { white-space: nowrap; }
+  .fb-info .fi-line1 .bar { margin: 0 6px; }
 }
 
 /* CONTACT : 배경 번짐(청록 · 보라)이 섹션 아래에서 뚝 잘리지 않게 — 번짐을 섹션 안쪽으로 올리고, 바닥은 푸터와 같은 검정으로 서서히 이어짐 */
