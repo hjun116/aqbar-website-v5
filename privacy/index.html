@@ -188,6 +188,9 @@
     padding: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--primary);
   }
   .pp-table--narrow { min-width: 380px; }
+  /* 변경 이력 표 : 버전·고지일자·시행일자는 한 줄로 (날짜가 두 줄로 꺾이지 않게) */
+  .pp-table--history { min-width: 600px; }  /* 휴대폰에서는 좌우로 밀어서 보고, 주요 변경 칸이 너무 좁아지지 않게 */
+  .pp-table--history td:nth-child(-n+3) { white-space: nowrap; }
   /* 모바일에서는 표가 어차피 좌우로 스크롤되므로 글자를 키워도 레이아웃이 깨지지 않는다.
      데스크톱 10.5px 는 본문 폭 796px 에 표를 맞추려고 고른 값이라 휴대폰에는 작다. */
   @media (max-width: 768px) {
@@ -695,7 +698,7 @@
       <li>이전 버전의 처리방침은 아래 변경 이력으로 관리하며, 직전 버전(v1.2)의 전문은 <a href="../privacy/v1-2/">여기</a>에서 확인할 수 있습니다.</li>
     </ul>
     <div class="pp-scroll">
-      <table class="pp-table pp-table--narrow">
+      <table class="pp-table pp-table--narrow pp-table--history">
         <thead><tr><th scope="col">버전</th><th scope="col">고지일자</th><th scope="col">시행일자</th><th scope="col">주요 변경</th></tr></thead>
         <tbody>
           <tr><td>v1.3</td><td>2026년 12월 4일</td><td>2026년 12월 4일</td><td>도입 문의 정보에 연락처·문의 내용(선택) 항목 추가, 처리방침 변경 시 고지 기준 조정</td></tr>
