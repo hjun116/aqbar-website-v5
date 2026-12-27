@@ -89,3 +89,10 @@
   .fb-tit { font-size: clamp(17px, 1.95vw, 38px); white-space: nowrap; }
   .fb-tit br { display: none; }
 }
+
+/* 회사명 | 대표 | 사업자등록번호 : PC 는 한 줄, 좁은 화면은 두 줄 */
+.fi-bar { display: none; }
+@media (min-width: 1100px) {
+  .fb-info .fi-bar { display: inline; }
+  .fi-br { display: none; }
+}
