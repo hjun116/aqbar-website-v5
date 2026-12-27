@@ -96,3 +96,7 @@
   .fb-info .fi-bar { display: inline; }
   .fi-br { display: none; }
 }
+
+/* 푸터 높이 : 고정 높이 대신 내용에 맞춤 */
+.footer-box { min-height: 0; }
+.fb-info { padding-top: 36px; }
