@@ -83,3 +83,9 @@
 /* 푸터 회사 정보 : 주소를 줄마다 나눠 표기 */
 .fb-info { line-height: 1.7; }
 .fi-addr { margin: 12px 0; font-style: normal; }
+
+/* 푸터 문구 : PC 에서는 한 줄 */
+@media (min-width: 901px) {
+  .fb-tit { font-size: clamp(17px, 1.95vw, 38px); white-space: nowrap; }
+  .fb-tit br { display: none; }
+}
