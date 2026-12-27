@@ -56,3 +56,10 @@
   .benefit-fig .num:not([data-count]) + small { white-space: nowrap; }
   .benefit-fig:has(.num:not([data-count])) { flex-wrap: wrap; }
 }
+
+/* 이메일 문의 */
+.contact-desc { max-width: none; margin-top: 20px; font-size: 17px; line-height: 1.6; text-wrap: balance; }
+.contact-email { display: grid; justify-items: center; gap: 18px; }
+.contact-addr { font-size: 16px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.sec-contact .contact-inner { gap: 32px; }
+@media (max-width: 768px) { .contact-desc { font-size: 15px; } }
