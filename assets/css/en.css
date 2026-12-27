@@ -57,9 +57,29 @@
   .benefit-fig:has(.num:not([data-count])) { flex-wrap: wrap; }
 }
 
-/* 이메일 문의 */
-.contact-desc { max-width: none; margin-top: 20px; font-size: 17px; line-height: 1.6; text-wrap: balance; }
-.contact-email { display: grid; justify-items: center; gap: 18px; }
-.contact-addr { font-size: 16px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.sec-contact .contact-inner { gap: 32px; }
-@media (max-width: 768px) { .contact-desc { font-size: 15px; } }
+/* 이메일 문의 : 메일 주소가 그대로 큰 버튼 */
+.sec-contact .contact-inner { gap: 48px; }
+.contact-desc { max-width: none; margin-top: 20px; font-size: 18px; line-height: 1.6; text-wrap: balance; }
+.contact-email { display: flex; align-items: center; gap: 28px; width: 100%; max-width: 760px; padding: 28px 32px; border: 1px solid transparent; border-radius: 32px; background: linear-gradient(120deg, #221f45, #1b1b2b 55%, #1a2430) padding-box, linear-gradient(120deg, #9a97ff, rgba(154, 151, 255, 0.25) 50%, #2ec4b6) border-box; box-shadow: 0 24px 70px rgba(75, 71, 245, 0.28); color: #fff; text-align: left; transition: box-shadow 0.4s; }
+.ce-ico, .ce-arr { display: grid; flex: none; place-items: center; width: 76px; height: 76px; border-radius: 50%; }
+.ce-ico { background: rgba(255, 255, 255, 0.08); color: #b9b7ff; }
+.ce-arr { background: var(--color-primary); transition: transform 0.4s; }
+.ce-ico .ico { width: 32px; height: 32px; }
+.ce-arr .ico { width: 28px; height: 28px; }
+.ce-txt { flex: 1; min-width: 0; }
+.ce-txt small { display: block; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.62); }
+.ce-txt strong { display: block; margin-top: 4px; font-size: 44px; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; white-space: nowrap; }
+.contact-email:focus-visible { outline: 3px solid #9a97ff; outline-offset: 4px; }
+@media (hover: hover) {
+  .contact-email:hover { box-shadow: 0 28px 90px rgba(75, 71, 245, 0.5); }
+  .contact-email:hover .ce-arr { transform: translateX(6px); }
+}
+@media (max-width: 768px) {
+  .sec-contact .contact-inner { gap: 36px; }
+  .contact-desc { font-size: 15px; }
+  .contact-email { gap: 14px; padding: 18px; border-radius: 24px; }
+  .ce-ico, .ce-arr { width: 48px; height: 48px; }
+  .ce-ico .ico, .ce-arr .ico { width: 22px; height: 22px; }
+  .ce-txt small { font-size: 13px; }
+  .ce-txt strong { margin-top: 2px; font-size: clamp(20px, 6.2vw, 34px); }
+}
