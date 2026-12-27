@@ -26,6 +26,14 @@
 
 .header-util { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 
+/* 언어 전환 (KO | EN) */
+.lang-switch { display: flex; align-items: center; margin-right: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.lang-switch > * { padding: 8px 6px; color: var(--color-page-text-sub); transition: color 0.2s; }
+.lang-switch > * + * { position: relative; }
+.lang-switch > * + *::before { position: absolute; left: 0; top: 50%; width: 1px; height: 10px; background: var(--color-page-line); transform: translateY(-50%); content: ''; }
+.lang-switch [aria-current],
+.lang-switch a:hover { color: var(--color-page-text); }
+
 /* 모바일 메뉴 버튼 */
 .btn-menu { display: none; position: relative; width: 40px; height: 40px; margin-right: -8px; }
 .btn-menu span,
@@ -106,4 +114,12 @@
 
 @media (max-width: 768px) {
   .btn-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+}
+
+/* 폭이 아주 좁은 휴대폰 : 언어 전환이 들어가도 헤더가 넘치지 않게 */
+@media (max-width: 374px) {
+  .header-util { gap: 2px; }
+  .lang-switch { margin-right: 0; font-size: 12px; }
+  .lang-switch > * { padding: 8px 4px; }
+  .header-util .btn { padding-left: 10px; padding-right: 10px; font-size: 12px; }
 }

@@ -1,6 +1,9 @@
 // JS 사용 가능 표시 (스크롤 등장 요소는 .js 일 때만 숨김 처리)
 document.documentElement.classList.add('js');
 
+// 영문 페이지(/en/, <html lang="en">) 여부 : 화면 문구를 언어에 맞게 고름
+var IS_EN = document.documentElement.lang === 'en';
+
 var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -53,7 +56,7 @@ function initHeader() {
     header.classList.remove('is-open');
     if (toggle) {
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', '메뉴 열기');
+      toggle.setAttribute('aria-label', IS_EN ? 'Open menu' : '메뉴 열기');
     }
   }
 
@@ -69,7 +72,7 @@ function initHeader() {
     toggle.addEventListener('click', function () {
       var isOpen = header.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+      toggle.setAttribute('aria-label', isOpen ? (IS_EN ? 'Close menu' : '메뉴 닫기') : (IS_EN ? 'Open menu' : '메뉴 열기'));
     });
   }
 

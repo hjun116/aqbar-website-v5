@@ -24,8 +24,9 @@
 ```
 .
 ├── index.html                  메인 페이지 (/) ← 시안 html/main.html
+├── en/index.html               영문 페이지 (/en/) — 한국어 페이지와 CSS·JS 를 같이 씀
 ├── assets/
-│   ├── css/                    reset · base · layout · common · main.css
+│   ├── css/                    reset · base · layout · common · main.css, en.css(영문 전용)
 │   ├── js/                     common · ui · section-transition.js
 │   │   └── lib/                gsap.min.js, ScrollTrigger.min.js
 │   ├── fonts/                  PretendardVariable.woff2
@@ -35,6 +36,7 @@
 │   ├── aqbar-logo*.svg         v4 로고 (개인정보 처리방침 페이지용)
 │   ├── aqbar-symbol.svg        v4 심볼
 │   └── og-main.png             카카오톡·링크 공유 미리보기 (2400×1260, 1200×630 의 2배 고화질)
+│                               og-main-en.png 는 영문 페이지용
 │
 ├── privacy/index.html          개인정보 처리방침 v1.4 (2026-12-08 시행)
 ├── privacy/v1-3/index.html     이전 버전 보관본 (v1.3, 검색 제외)
@@ -50,6 +52,15 @@
 ├── robots.txt, sitemap.xml     검색엔진 설정
 └── .nojekyll                   GitHub Pages 설정용 빈 파일 (지우지 마세요)
 ```
+
+---
+
+## 영문 페이지 (/en/)
+
+- **한국어 문구를 고치면 `en/index.html` 도 같이 고쳐야 합니다** (자동으로 바뀌지 않음)
+- 줄바꿈·글자 크기 등 영문만의 조정은 `assets/css/en.css` 에만 적습니다 (한국어 페이지에 영향 없음)
+- 메뉴 열기, FAQ 더보기, 문의 폼 안내 문구는 `assets/js/common.js`, `assets/js/ui.js` 안에 한국어·영어가 같이 있습니다
+- 영문 페이지에서 온 문의는 관심 항목 맨 앞에 `[EN]` 이 붙습니다
 
 ---
 

@@ -1,0 +1,51 @@
+/* ============================================
+   영문 페이지(/en/)에서만 불러오는 스타일
+   - 영어는 한글보다 단어가 길어 줄바꿈 · 칸 너비 · 글자 크기만 맞춤
+   - 한국어 페이지에는 영향 없음
+   ============================================ */
+
+/* 글자 단위 등장 제목 : 단어 중간에서 줄이 바뀌지 않게 (ui.js initChars) */
+.char-word { display: inline-block; white-space: nowrap; }
+
+/* 줄 길이가 고르게 나뉘도록 */
+.shift-tit, .contact-tit .line-inner, .mt2-desc, .trial-desc, .std-txt, .sl-step-desc { text-wrap: balance; }
+
+/* AI Detected 배지 */
+.shift-doc .doc-badge b, .shift-doc .doc-badge em { flex-basis: 100%; font-size: 14px; text-align: center; }
+
+/* 7개 역량 탭 : 이름 두 줄 */
+.mt2-panel .mt2-lab { display: flex; align-items: flex-end; justify-content: center; width: min-content; min-height: 2.5em; line-height: 1.25; text-align: center; white-space: normal; }
+
+/* 문제 구조화 그림 : 잎 항목이 한 줄에 들어가도록 */
+.hx-tree .hx-node.is-root { padding-left: 1.5em; padding-right: 1.5em; }
+.hx-tree .hx-leaves > span { padding: 0.7em 0.9em; font-size: 1em; }
+
+/* 제품 예시 화면 */
+.ap-d { white-space: nowrap; }
+.ap-leg { gap: 5px; letter-spacing: -0.04em; }
+.hx .hx-meta { flex-wrap: wrap; gap: 0.6em; white-space: nowrap; }
+.hx .hx-ok { padding-left: 0.6em; padding-right: 0.7em; }
+.ap-blist li { grid-template-columns: 70px 1fr; }
+.ap-bl { white-space: nowrap; }
+
+@media (min-width: 1025px) {
+  .shift-cap { left: -20%; right: -20%; }
+  .sl-step-tit { max-width: 15em; }
+  .benefit-cta .btn { padding: 0 18px 0 20px; font-size: 14px; }
+}
+
+@media (max-width: 768px) {
+  .sec-visual .visual-tit { font-size: clamp(16px, 5.6vw, 40px); }
+  .sec-stack .sl-tit { font-size: clamp(16px, 5.1vw, 34px); }
+  .mt2-panel .mt2-lab { font-size: 11px; }
+  .report-qna .qna-q br { display: none; }
+  .hx-tree .hx-node { padding-left: 1.3em; padding-right: 1.3em; }
+  .hx-tree .hx-node.is-root { padding-top: 0.5em; padding-bottom: 0.5em; }
+  .hx-tree .hx-leaves > span { padding: 0.45em 0.9em; }
+  .hx-tree .hx-leaves { gap: 0.4em; }
+  .mt2-card .mt-card .hx .hx-sigs { display: flex; flex-flow: row wrap; justify-content: center; width: 100%; }
+  .fb-tit { font-size: clamp(17px, 5.2vw, 24px); }
+  .fb-info .fi-biz { display: block; }
+  .fb-info .bar:has(+ .fi-biz) { display: none; }
+  .trial-desc { padding: 0 24px; }
+}

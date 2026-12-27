@@ -390,16 +390,23 @@ function initChars() {
     Array.prototype.slice.call(el.childNodes).forEach(function (node) {
       if (node.nodeType !== 3) return;
       var frag = document.createDocumentFragment();
+      var word = null; // 영문 : 단어 단위로 묶어 줄바꿈이 단어 중간에서 생기지 않게 함
       Array.prototype.forEach.call(node.textContent, function (ch) {
         if (/\s/.test(ch)) {
+          word = null;
           frag.appendChild(document.createTextNode(' '));
           return;
+        }
+        if (IS_EN && !word) {
+          word = document.createElement('span');
+          word.className = 'char-word';
+          frag.appendChild(word);
         }
         var span = document.createElement('span');
         span.className = 'char';
         span.setAttribute('aria-hidden', 'true');
         span.textContent = ch;
-        frag.appendChild(span);
+        (word || frag).appendChild(span);
         chars.push(span);
       });
       el.replaceChild(frag, node);
@@ -758,7 +765,9 @@ function initFaqTab() {
     if (moreBtn) {
       moreBtn.parentNode.hidden = !(cat === 'all' && n > LIMIT);
       moreBtn.setAttribute('aria-expanded', String(expanded));
-      moreBtn.querySelector('span').textContent = expanded ? 'FAQ 접기' : '더 많은 FAQ 확인하기';
+      moreBtn.querySelector('span').textContent = expanded
+        ? (IS_EN ? 'Show Less' : 'FAQ 접기')
+        : (IS_EN ? 'Show More' : '더 많은 FAQ 확인하기');
     }
   }
 
@@ -800,6 +809,27 @@ function initChips() {
   });
 }
 
+// 문의 폼 문구 (한국어 / 영문)
+var CONTACT_TEXT = IS_EN ? {
+  submit: 'Send Message',
+  submitTrial: 'Send Message',
+  submitSample: 'Request a Sample Report',
+  required: 'Please fill in all required fields.',
+  noUrl: 'The form is unavailable right now. Please email us at info@aqbar.ai.',
+  sending: 'Sending...',
+  done: 'Thanks for reaching out. We\'ll be in touch soon.',
+  fail: 'Something went wrong. Please try again shortly or email info@aqbar.ai.'
+} : {
+  submit: '도입 문의하기',
+  submitTrial: '무료 체험 신청하기',
+  submitSample: '샘플 리포트 요청하기',
+  required: '필수 항목을 확인해주세요.',
+  noUrl: '문의 접수 주소가 설정되지 않았어요. info@aqbar.ai 로 연락 주세요.',
+  sending: '전송 중...',
+  done: '신청이 접수되었어요. 담당자가 곧 연락드릴게요.',
+  fail: '전송에 실패했어요. 잠시 후 다시 시도하시거나 info@aqbar.ai 로 연락 주세요.'
+};
+
 // 문의 폼 : 입력 확인 → Google Apps Script(contact-config.js 의 webAppUrl)로 전송
 // 접수 코드 : google-apps-script/contact-handler.gs (스프레드시트 기록 + 알림 메일)
 function initContactForm() {
@@ -813,9 +843,9 @@ function initContactForm() {
     var on = Array.prototype.map.call(form.querySelectorAll('[data-chip].is-active'), function (c) {
       return c.getAttribute('data-chip-key');
     });
-    var label = '도입 문의하기';
-    if (on.indexOf('trial') > -1) label = '무료 체험 신청하기';
-    else if (on.length === 1 && on[0] === 'sample') label = '샘플 리포트 요청하기';
+    var label = CONTACT_TEXT.submit;
+    if (on.indexOf('trial') > -1) label = CONTACT_TEXT.submitTrial;
+    else if (on.length === 1 && on[0] === 'sample') label = CONTACT_TEXT.submitSample;
     submit.textContent = label;
   }
   form.querySelectorAll('[data-chip]').forEach(function (chip) {
@@ -839,14 +869,14 @@ function initContactForm() {
       if (bad && !firstBad) firstBad = input;
     });
     if (firstBad) {
-      showMsg('필수 항목을 확인해주세요.');
+      showMsg(CONTACT_TEXT.required);
       firstBad.focus();
       return;
     }
 
     var webAppUrl = (window.AQBAR_CONTACT_CONFIG && window.AQBAR_CONTACT_CONFIG.webAppUrl) || '';
     if (!webAppUrl) {
-      showMsg('문의 접수 주소가 설정되지 않았어요. info@aqbar.ai 로 연락 주세요.');
+      showMsg(CONTACT_TEXT.noUrl);
       return;
     }
 
@@ -854,6 +884,8 @@ function initContactForm() {
     var interests = Array.prototype.map.call(form.querySelectorAll('[data-chip].is-active'), function (c) {
       return c.textContent.trim();
     });
+    // 영문 페이지 문의는 시트·알림 메일에서 구분되도록 맨 앞에 [EN] 표시
+    if (IS_EN) interests.unshift('[EN]');
     var val = function (name) { return form.elements[name].value.trim(); };
     var payload = {
       interests: interests,
@@ -870,7 +902,7 @@ function initContactForm() {
     sending = true;
     submit.disabled = true;
     var label = submit.textContent;
-    submit.textContent = '전송 중...';
+    submit.textContent = CONTACT_TEXT.sending;
     showMsg('');
 
     // Apps Script 는 다른 주소라 응답 내용을 읽을 수 없는 방식(no-cors)으로 보냄 (v4 와 동일)
@@ -881,7 +913,7 @@ function initContactForm() {
       body: JSON.stringify(payload)
     })
       .then(function () {
-        showMsg('신청이 접수되었어요. 담당자가 곧 연락드릴게요.', true);
+        showMsg(CONTACT_TEXT.done, true);
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'generate_lead', { interests: interests.join(', ') });
         }
@@ -890,7 +922,7 @@ function initContactForm() {
       })
       .catch(function (err) {
         console.error('[AQbar] 문의 전송 실패:', err);
-        showMsg('전송에 실패했어요. 잠시 후 다시 시도하시거나 info@aqbar.ai 로 연락 주세요.');
+        showMsg(CONTACT_TEXT.fail);
       })
       .then(function () {
         sending = false;
