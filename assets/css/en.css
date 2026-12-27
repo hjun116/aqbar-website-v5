@@ -54,4 +54,5 @@
 @media (min-width: 521px) and (max-width: 1024px) {
   .benefit-fig .num:not([data-count]) { font-size: 40px; }
   .benefit-fig .num:not([data-count]) + small { white-space: nowrap; }
+  .benefit-fig:has(.num:not([data-count])) { flex-wrap: wrap; }
 }
